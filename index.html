@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Barrio Band: inglés desde cero</title>
+<meta name="description" content="Curso de inglés interactivo desde cero para niñas y niños: escuchar, hablar y entender con una banda de animales.">
+<meta name="theme-color" content="#3b2a8c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Barrio Band">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Bungee&display=swap">
+<style>:root{--ink:#1b1646;--ac:#b8175b;--ok:#0b7a5e;--okb:#d8f3e7;--casi:#ffe28a;--gris:#5a5680;--linea:#d5d3e6;--noche:#3b2a8c;--mango:#f9b91a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding:80px 0 170px}
+body{margin:0;background:var(--noche);color:var(--ink);font:400 1.125rem/1.5 Andika,"Trebuchet MS",sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+h1,h2,h3{line-height:1.2;margin:0 0 .5rem;text-wrap:balance}h1:focus,h2:focus{outline:none}
+p{margin:0 0 .75rem;text-wrap:pretty}
+:focus-visible{outline:4px solid #2c8cff;outline-offset:2px}
+#app{max-width:560px;margin:0 auto;min-height:100dvh;background:#fff;position:relative}
+#app.cielo,#app.vec{background:var(--noche)}
+.nota{color:var(--gris);font-size:1rem}.ce{text-align:center}.gr{font-size:1.25rem;line-height:1.4}
+.ani{display:block;width:100%;height:auto;overflow:visible}
+
+/* botones */
+.bt{display:block;width:100%;min-height:54px;padding:.6rem 1.1rem;border:3px solid var(--ink);border-bottom-width:7px;border-radius:12px;background:var(--mango);color:var(--ink);font-weight:700;text-align:center}
+.bt:active{border-bottom-width:3px;margin-top:4px}.bt.claro{background:#fff}.bt:disabled{background:#eceaf5;color:var(--gris);border-color:var(--linea);cursor:default}
+.lk{background:none;border:0;padding:.6rem .4rem;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;gap:.4rem}.lk svg{width:22px;height:22px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1rem 0}
+
+/* entrada */
+.entrada{padding:28px 20px 48px;color:#fff}.entrada h1{font-size:1.6rem;margin-top:12px}.entrada .nota{color:#d9d3ff;margin:.5rem 0 1rem}
+.trio{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:end;margin:8px 0;border-bottom:10px solid #ff8fb8}
+.entrada label{display:block;font-weight:700;margin-bottom:.3rem}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:52px;padding:.5rem .8rem;border:3px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);font-size:1.125rem}
+.reglas{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}.reglas li{padding-left:16px;border-left:5px solid var(--mango)}
+.letrero{font-family:Bungee,Impact,sans-serif;font-size:clamp(3.2rem,17vw,5.6rem);line-height:.92;color:var(--mango);text-shadow:4px 4px 0 #e0246e,8px 8px 0 var(--ink);letter-spacing:.01em}
+.letrero span{display:block}.letrero span+span{color:#fff;padding-left:.55em}.letrero h1{font:inherit;margin:0}
+
+/* vecindad */
+.casa{padding-bottom:160px}.azotea{padding:28px 18px 0;color:#fff}
+.banda{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 4px;margin-top:18px}
+.mus{background:none;border:0;padding:4px 0;transition:transform .12s ease-out}.mus.up{transform:translateY(-9px)}.mus.falta .ani{filter:brightness(0);opacity:.38}.mus.mudo .ani{filter:grayscale(1);opacity:.55}
+.azt{margin:10px 0 14px}.azotea .bt{margin-bottom:14px}
+.piso{padding:16px 18px 34px;background:var(--mu);color:var(--tx,var(--ink));border-top:12px solid var(--ink);box-shadow:inset 0 -20px 0 var(--gu)}
+.p1{--mu:#ff9cbf;--gu:#b8175b}.p2{--mu:#f9bf2c;--gu:#1f3fa8}.p3{--mu:#86cdec;--gu:#c4341f}.p4{--mu:#ff8d5c;--gu:#0a6f56}.p5{--mu:#9bd163;--gu:#5b2a86}.p6{--mu:#2c4bb8;--gu:#f9b91a;--tx:#fff}.p7{--mu:#bfa6ee;--gu:#1b1646}.p8{--mu:#d01e64;--gu:#0b6b50;--tx:#fff}
+.piso h2{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:1.55rem;margin:0}.piso h2 b{font-weight:400;margin-right:.2em}
+.pd{margin:.1rem 0 .9rem;font-size:1.0625rem;line-height:1.35}
+.fach{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}.vens{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;align-items:start}
+.ven,.puerta{background:none;border:0;padding:0;text-align:left;color:inherit;line-height:1.2}
+.ven b,.puerta b{display:block;font-size:1rem;margin-top:6px}.ven small,.puerta small{font-size:.875rem}
+.hoja{display:block;aspect-ratio:1.15;border:5px solid var(--ink);border-bottom-width:11px;background:linear-gradient(var(--ink),var(--ink)) center/5px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) center/100% 5px no-repeat,#e9f3fb}
+.ven.done .hoja{background-color:#ffe45c}.ven.now .hoja{background-color:#fff;box-shadow:0 0 0 4px #fff}.ven.now b{margin-top:10px}
+.ven.lock .hoja{background:linear-gradient(var(--ink),var(--ink)) center/5px 100% no-repeat,repeating-linear-gradient(var(--gu) 0 8px,var(--ink) 8px 10px)}
+.lado{display:flex;flex-direction:column;justify-content:space-between;gap:10px}.balcon{border-bottom:9px solid var(--ink)}
+.puerta{background:var(--gu);color:#fff;border:5px solid var(--ink);border-bottom:0;padding:12px 8px 40px;margin-bottom:-14px;flex:1;display:flex;flex-direction:column;position:relative}.p6 .puerta{color:var(--ink)}
+.puerta::after{content:"";position:absolute;right:9px;bottom:42px;width:11px;height:11px;border-radius:50%;background:#ffe45c;border:2px solid var(--ink)}
+.puerta.done{background:#ffe45c;color:var(--ink)}.puerta.now{box-shadow:0 0 0 4px #fff}
+.pie{color:#fff;padding:20px 18px}.pie a{color:#fff;font-weight:700;display:inline-block;padding:10px 0}
+.sig{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom));width:min(560px,100%);padding:0 16px;z-index:4}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(560px,100%);background:#fff;border-top:4px solid var(--ink);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:3}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0 6px;color:var(--gris);text-decoration:none;font-size:.875rem;font-weight:700;position:relative;min-height:60px}.nav svg{width:26px;height:26px}.nav a[aria-current]{color:var(--ink);box-shadow:inset 0 5px 0 var(--mango)}
+.punto{position:absolute;top:8px;left:calc(50% + 11px);width:13px;height:13px;border-radius:50%;background:#e0246e;border:2px solid #fff}
+
+/* ejercicios */
+.run{display:flex;flex-direction:column}.tope{position:sticky;top:0;z-index:2;background:#fff;display:flex;align-items:center;gap:10px;padding:10px 16px 8px 8px}
+.cer{border:0;background:none;width:44px;height:44px;padding:11px}.cer svg{width:22px;height:22px;display:block}
+.sec{flex:1;display:flex;gap:2px;height:16px}.sec i{flex:1;background:#e6e4f2;border-radius:2px}.sec i.y{background:var(--ac)}.sec i.z{background:var(--mango)}
+.ej{flex:1;padding:10px 20px 24px}.ej h2,.fin h2{font-size:1.5rem;color:var(--ac)}
+.base{position:sticky;bottom:0;background:#fff;padding:8px 20px calc(14px + env(safe-area-inset-bottom));z-index:2;text-align:center}.base:empty{display:none}.base .bt+.bt{margin-top:10px}
+.res{margin:-8px -20px calc(-14px - env(safe-area-inset-bottom));padding:14px 20px calc(16px + env(safe-area-inset-bottom));text-align:left}.res p{margin:0 0 10px}.res.si{background:var(--okb)}.res.casi{background:var(--casi)}
+.pres{width:min(220px,54vw);margin:6px auto 14px}.pres.chico{width:104px;margin:0 auto 4px}
+.en{line-height:1.7}.wd{background:none;border:0;padding:0 1px;border-bottom:3px dotted #a9a4d0;border-radius:0;font-weight:700;line-height:1.35}.wd:active{background:var(--casi)}
+.wd.vi{color:var(--ok);border-bottom:3px solid var(--ok)}.wd.va{background:var(--casi);border-bottom:3px dashed var(--ink)}
+.fr{font-size:1.5rem;line-height:1.5}.fr .lk{font-size:1.125rem}.ing{font-weight:700;font-size:1.25rem}
+.carta{text-align:center;padding:14px 0 4px}.carta h2{font-size:2.4rem;color:var(--ink);margin:6px 0 0}.dib{display:block;font-size:4.6rem;line-height:1.15}.dib.let{font-weight:700;color:var(--ac)}.carta.chica .dib{font-size:3.4rem}.carta.chica{padding:0}
+.fon{font-size:1.25rem;color:var(--gris);margin:0 0 4px}.fon b{color:var(--ink)}
+.son{display:flex;justify-content:center;gap:12px;margin:12px 0 18px}.so{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:8px 18px;border:3px solid var(--ink);border-radius:12px;background:var(--ac);color:#fff;font-weight:700}.so svg{width:28px;height:28px;flex:none}.so.tor{background:#fff;color:var(--ink)}.son.gde .so{min-height:68px}.so.mini{padding:0;width:48px;height:48px;min-height:0;justify-content:center;flex:none}
+.ops{display:grid;gap:10px}.op{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:9px 14px;border:3px solid var(--ink);border-radius:12px;background:#fff;text-align:left;line-height:1.3}.op .dib{font-size:2rem;width:46px;text-align:center;flex:none}.op small{color:var(--gris);font-size:1rem;margin-left:auto;text-align:right}
+.op.sel{background:#dfe6ff;box-shadow:inset 0 0 0 3px var(--ink)}.op.si{background:var(--okb);border-color:var(--ok);color:var(--ink)}.op.no{background:var(--casi);border-style:dashed}
+.par{display:grid;grid-template-columns:1fr 1.15fr;gap:10px}.par>div{display:grid;gap:10px}.par .op{height:72px;min-height:0;padding:6px 10px}.par .op.a{font-weight:700}.par .op.b{font-size:1rem;gap:8px}.par i{font-style:normal;font-size:1.5rem}.par .op.si{opacity:.6}
+.cmp{margin:14px 0;display:grid;gap:8px}.cmp div{border-left:6px solid var(--ac);padding:2px 0 2px 12px}.cmp dt{color:var(--gris);font-size:1rem}.cmp dd{margin:0;font-size:1.25rem}
+.tab{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin:14px 0}.tab button{min-height:62px;padding:4px 2px;border:3px solid var(--ink);border-radius:10px;background:#fff}.tab b{display:block;line-height:1.2;overflow-wrap:anywhere}.tab small{color:var(--gris);font-size:.875rem}.tab .oida{background:var(--okb)}
+.lugar{width:100%;height:auto;margin:6px 0}
+.hue{display:inline-block;min-width:3.2em;border-bottom:4px solid var(--ac);text-align:center;font-weight:700}.hue.ok{color:var(--ok);border-color:var(--ok)}
+.riel{min-height:128px;border-bottom:4px solid var(--linea);padding:6px 0 12px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}.riel.si{border-color:var(--ok)}.riel.no{border-color:#c98a00;border-style:dashed}
+.fic{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;justify-content:center}.ficha{min-height:50px;min-width:48px;padding:6px 14px;border:3px solid var(--ink);border-bottom-width:6px;border-radius:10px;background:#fff;font-weight:700;font-size:1.1875rem}.fic .ficha:disabled{opacity:.18}.ficha.no{background:var(--casi)}.ficha.let{font-size:1.5rem}
+.casillas{display:flex;justify-content:center;gap:6px;margin:4px 0}.casillas span{width:36px;height:46px;border-bottom:5px solid var(--ac);text-align:center;font-weight:700;font-size:1.7rem;line-height:42px}
+.gol{display:flex;gap:10px;margin:8px 0 14px}.gol .op{justify-content:center;font-weight:700;font-size:1.5rem;min-height:92px;transition:transform .15s}.gol .fue{transform:scale(1.06)}
+.mic{text-align:center;margin:8px 0}.micro{width:112px;height:112px;border-radius:50%;border:5px solid var(--ink);background:var(--mango);padding:24px}.micro svg{width:100%;height:100%;display:block}.micro.on{background:#e0246e;color:#fff;animation:late .9s ease-in-out infinite}@keyframes late{50%{box-shadow:0 0 0 14px #e0246e33}}
+#ms{min-height:3.2em;margin:12px 0 0}#ms .bt{display:inline-block;width:auto;margin-top:8px}.opc .bt{margin-bottom:6px}
+.cuad{display:flex;gap:6px;justify-content:center}.cuad i{width:34px;height:14px;background:#e6e4f2;border-radius:3px}.cuad i.y{background:var(--ac)}
+.lineas{list-style:none;padding:0;margin:12px 0;display:grid;gap:16px}.lineas li{display:flex;gap:12px;align-items:flex-start}.lineas .en{font-size:1.1875rem}.lineas small,.bur small,.costo small{display:block;color:var(--gris);font-size:1rem}
+.chat{display:grid;gap:12px;margin:8px 0 18px}.bur{display:flex;gap:10px;align-items:flex-start;max-width:94%}.bur>div{background:#eceafa;border-radius:4px 16px 16px 16px;padding:8px 14px}.bur.mia{justify-self:end}.bur.mia>div{background:var(--okb);border-radius:16px 4px 16px 16px}.bur .lk{font-size:1rem;padding:4px 0;font-weight:400}
+.lienzo{width:min(330px,82vw);margin:8px auto}.run .lienzo{width:min(236px,60vw)}.run .paleta{margin:8px 0;gap:4px}.run .paleta i{width:36px;height:36px}.lienzo svg *{pointer-events:none}.lienzo svg [data-part],.lienzo svg [data-part] *{pointer-events:auto;cursor:pointer}
+.paleta{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}.paleta button{border:3px solid transparent;border-radius:12px;background:none;padding:5px 0;font-size:1rem;line-height:1.2}.paleta i{display:block;width:42px;height:42px;border-radius:50%;border:3px solid var(--ink);margin:0 auto 3px}.paleta [aria-pressed=true]{border-color:var(--ink);background:#eceafa;font-weight:700}
+.form{display:grid;gap:4px}.form label,.adul label:not(.chk){font-weight:700;margin-top:8px;display:block}
+
+/* fin */
+.fin{flex:1;padding:28px 20px;text-align:center}.fin h3{margin-top:22px;font-size:1.125rem}.costo{list-style:none;padding:0;display:grid;gap:10px;text-align:left}.costo li{border-left:6px solid var(--mango);padding-left:12px}.costo .en{font-size:1.1875rem}
+.fiesta{animation:sube .9s cubic-bezier(.2,.9,.3,1)}@keyframes sube{from{transform:translateY(60vh)}}
+
+/* secciones */
+.sec2{padding:26px 20px 120px}.sec2 h1{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:1.7rem}.sec2 h2{margin-top:28px;font-size:1.3rem}
+.fila{display:grid;gap:12px;margin-top:14px}.tarj{text-align:left;padding:14px 16px;border:3px solid var(--ink);border-bottom-width:7px;border-radius:12px;background:#fff}.tarj b{display:block;font-size:1.25rem}.tarj:nth-child(1){background:#ff9cbf}.tarj:nth-child(2){background:var(--mango)}.tarj:nth-child(3){background:#86cdec}.tarj:disabled{background:#f3f2f9;color:var(--gris);border-color:var(--linea)}
+.lista{list-style:none;padding:0;margin:0}.lista li{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:2px solid var(--linea)}.cara{width:78px;height:82px;flex:none;background:var(--mu);border-radius:10px;padding:5px}.lista span{display:block;color:var(--gris);font-size:1rem}.lista .lk{display:block;text-align:left;padding:7px 0}
+.quien{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.quien button{border:0;border-bottom:5px solid transparent;background:none;padding:4px 0}.quien [aria-pressed=true]{border-color:var(--ink)}
+.sec2 a{color:var(--ink);font-weight:700}.chk{display:flex;gap:12px;align-items:center;min-height:48px}.chk input{width:26px;height:26px;accent-color:var(--ink)}.adul li{margin-bottom:.5rem}.adul ul{padding-left:1.2rem}.dip{width:100%;height:auto}
+#globo{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-160%);width:min(520px,calc(100% - 24px));background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;z-index:9;transition:transform .18s ease-out;visibility:hidden}#globo.on{transform:translate(-50%,0);visibility:visible}#globo b{color:#ffe45c}#globo small{display:block;font-size:1rem}
+@media (max-width:350px){.fach{gap:10px}.ven b,.puerta b{font-size:.9375rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.mus.up{transform:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="globo" role="status" aria-live="polite"></div>
+<noscript><p style="background:#fff;padding:20px">Este curso necesita JavaScript encendido.</p></noscript>
+<script>/* La banda: 8 animales dibujados a mano en SVG. Cada parte pintable usa var(--pN). */
+const INK = '#1b1646';
+const ojos = (x1, x2, y, r = 7) => [x1, x2].map(x =>
+  `<g class="ojo"><circle cx="${x}" cy="${y}" r="${r}" fill="${INK}"/><circle cx="${x - r * .3}" cy="${y - r * .35}" r="${r * .42}" fill="#fff"/></g>`).join('');
+const P = (i, inner) => `<g data-part="${i}" style="fill:var(--p${i})">${inner}</g>`;
+const linea = (d, i, w = 10) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 8}" stroke-linecap="round"/><path data-part="${i}" d="${d}" fill="none" style="stroke:var(--p${i})" stroke-width="${w}" stroke-linecap="round"/>`;
+
+const BANDA = [
+  { id: 'lola', n: 'Lola', es: 'la ajolote', inst: 'el tambor', parts: [['head', 'cabeza', '#ff9ec4'], ['gills', 'branquias', '#e0246e'], ['body', 'cuerpo', '#ffc4da'], ['tail', 'cola', '#ff7fb0'], ['drum', 'tambor', '#f9b91a']],
+    svg: P(3, `<path d="M124 168 C182 184 196 136 176 104 C168 128 152 138 126 138Z"/>`)
+      + P(1, `<path d="M56 62 C46 34 26 22 12 28 C16 48 34 66 54 76Z"/><path d="M48 80 C28 62 10 64 2 76 C14 90 32 94 50 92Z"/><path d="M54 98 C36 96 20 108 18 122 C34 126 50 118 62 108Z"/><path d="M144 62 C154 34 174 22 188 28 C184 48 166 66 146 76Z"/><path d="M152 80 C172 62 190 64 198 76 C186 90 168 94 150 92Z"/><path d="M146 98 C164 96 180 108 182 122 C166 126 150 118 138 108Z"/>`)
+      + P(2, `<path d="M66 116 C58 156 60 190 76 198 H124 C140 190 142 156 134 116Z"/>`)
+      + P(0, `<ellipse cx="100" cy="82" rx="58" ry="42"/>`)
+      + ojos(68, 132, 80) + `<path d="M80 96 Q100 114 120 96" fill="none"/><g stroke="none" fill="#ff5f97" opacity=".55"><circle cx="56" cy="96" r="7"/><circle cx="144" cy="96" r="7"/></g>`
+      + P(4, `<path d="M58 150 L64 196 C76 206 124 206 136 196 L142 150Z"/>`) + `<ellipse cx="100" cy="150" rx="42" ry="11" fill="#fff"/><path d="M62 166 L74 196 L88 168 L100 201 L113 168 L126 196 L138 166" fill="none" stroke-width="3"/>`
+      + `<path d="M50 128 L88 148 M150 128 L112 148" stroke-width="6"/>` + P(2, `<circle cx="52" cy="130" r="10"/><circle cx="148" cy="130" r="10"/>`) },
+  { id: 'max', n: 'Max', es: 'el xoloitzcuintle', inst: 'el bajo', parts: [['head', 'cabeza', '#6d6a8f'], ['ears', 'orejas', '#4d4a73'], ['body', 'cuerpo', '#7f7ca3'], ['hair', 'pelo', '#f5622d'], ['bass', 'bajo', '#e0246e']],
+    svg: P(1, `<path d="M66 72 L42 14 C40 6 50 4 56 10 L94 48Z"/><path d="M134 72 L158 14 C160 6 150 4 144 10 L106 48Z"/>`)
+      + P(2, `<path d="M68 116 C58 150 60 190 74 200 H126 C140 190 142 150 132 116Z"/>`)
+      + P(0, `<path d="M58 66 C60 38 140 38 142 66 C146 96 128 128 100 128 C72 128 54 96 58 66Z"/>`)
+      + P(3, `<path d="M84 46 L76 20 L92 34 L99 10 L108 34 L124 20 L116 46 Q100 40 84 46Z"/>`)
+      + `<ellipse cx="100" cy="106" rx="25" ry="18" fill="#cfcde2"/><path d="M90 96 H110 Q108 107 100 108 Q92 107 90 96Z" fill="${INK}"/><path d="M100 108 V113 M88 113 Q94 119 100 113 Q106 119 112 113" fill="none" stroke-width="3"/>`
+      + ojos(78, 122, 78) + `<path d="M74 132 Q100 146 126 132" fill="none" stroke="#f9b91a" stroke-width="8"/>`
+      + `<path d="M92 172 L172 112" stroke-width="15"/><path d="M92 172 L172 112" stroke="#f3d9a4" stroke-width="8"/><path d="M164 104 L184 90 L194 104 L176 120Z" fill="#f3d9a4"/>`
+      + P(4, `<path d="M40 176 C34 152 58 150 68 158 C80 148 104 150 102 170 C100 184 90 184 86 192 C78 208 46 202 40 176Z"/>`) + `<path d="M70 186 L166 118 M66 180 L162 112" stroke-width="2"/>`
+      + P(2, `<circle cx="78" cy="172" r="9"/><circle cx="142" cy="134" r="10"/>`) },
+  { id: 'tito', n: 'Tito', es: 'el tlacuache', inst: 'la guitarra', parts: [['head', 'cabeza', '#ffffff'], ['ears', 'orejas', '#4b4566'], ['body', 'cuerpo', '#a9a6bd'], ['tail', 'cola', '#ff9fb6'], ['guitar', 'guitarra', '#f28c28']],
+    svg: linea('M128 186 C184 196 194 146 166 142 C148 142 150 166 168 162', 3, 9)
+      + P(1, `<circle cx="56" cy="44" r="22"/><circle cx="144" cy="44" r="22"/>`) + `<g stroke="none" fill="#ff9fb6"><circle cx="57" cy="46" r="11"/><circle cx="143" cy="46" r="11"/></g>`
+      + P(2, `<path d="M68 112 C54 148 58 190 74 200 H126 C142 190 146 148 132 112Z"/>`)
+      + P(0, `<path d="M100 40 C132 26 156 50 148 78 C142 102 116 116 100 128 C84 116 58 102 52 78 C44 50 68 26 100 40Z"/>`)
+      + `<path d="M70 62 Q80 54 90 74 Q82 92 70 86 Q60 76 70 62Z M130 62 Q120 54 110 74 Q118 92 130 86 Q140 76 130 62Z" fill="#6c6788" stroke="none"/>`
+      + `<g><circle cx="77" cy="75" r="7" fill="${INK}"/><circle cx="123" cy="75" r="7" fill="${INK}"/><circle cx="75" cy="72" r="2.6" fill="#fff" stroke="none"/><circle cx="121" cy="72" r="2.6" fill="#fff" stroke="none"/></g>`
+      + `<ellipse cx="100" cy="118" rx="10" ry="8" fill="#ff7393"/><path d="M80 98 Q88 108 100 107 Q112 108 120 98" fill="none" stroke-width="3"/>`
+      + `<path d="M96 170 L170 126" stroke-width="15"/><path d="M96 170 L170 126" stroke="#7a4522" stroke-width="8"/>`
+      + P(4, `<path d="M36 178 C32 156 52 150 64 158 C72 144 98 146 100 164 C102 178 92 182 86 190 C78 208 42 204 36 178Z"/>`) + `<circle cx="72" cy="176" r="9" fill="${INK}"/>`
+      + P(2, `<circle cx="86" cy="164" r="9"/><circle cx="146" cy="142" r="10"/>`) },
+  { id: 'mia', n: 'Mia', es: 'la colibrí', inst: 'la flauta', parts: [['head', 'cabeza', '#12a386'], ['wings', 'alas', '#6fd3e8'], ['body', 'cuerpo', '#e9f7ef'], ['tail', 'cola', '#0c6f8f'], ['flute', 'flauta', '#f9b91a']],
+    svg: P(3, `<path d="M84 168 L66 206 L88 196 L98 210 L110 196 L132 206 L114 168Z"/>`)
+      + P(1, `<path d="M66 112 C30 104 6 70 8 26 C44 34 78 62 84 100Z"/><path d="M134 112 C170 104 194 70 192 26 C156 34 122 62 116 100Z"/>`) + `<path d="M24 46 Q46 72 70 96 M176 46 Q154 72 130 96" fill="none" stroke-width="3"/>`
+      + P(2, `<path d="M66 96 C56 140 72 180 100 182 C128 180 144 140 134 96Z"/>`)
+      + P(0, `<circle cx="100" cy="72" r="39"/>`) + `<path d="M66 92 Q100 124 134 92 Q128 112 100 116 Q72 112 66 92Z" fill="#e0246e"/>`
+      + ojos(82, 118, 68) + `<path d="M93 80 L100 122 L107 80 Q100 74 93 80Z" fill="${INK}"/>`
+      + P(4, `<path d="M38 142 L160 126 L162 138 L40 154Z"/>`) + `<g fill="${INK}" stroke="none"><circle cx="74" cy="143" r="3"/><circle cx="92" cy="141" r="3"/><circle cx="110" cy="139" r="3"/><circle cx="128" cy="136" r="3"/></g>` },
+  { id: 'nico', n: 'Nico', es: 'el cacomixtle', inst: 'el teclado', parts: [['head', 'cabeza', '#d9a066'], ['ears', 'orejas', '#b97a42'], ['body', 'cuerpo', '#e6b880'], ['tail', 'cola', '#ffffff'], ['keyboard', 'teclado', '#5b2a86']],
+    svg: linea('M132 180 C188 178 196 110 164 66 C154 50 162 34 176 32', 3, 22) + `<path d="M132 180 C188 178 196 110 164 66 C154 50 162 34 176 32" fill="none" stroke-width="22" stroke-linecap="butt" stroke-dasharray="13 15" stroke-dashoffset="-18"/>`
+      + P(1, `<path d="M58 70 C34 44 38 14 54 12 C74 14 86 34 88 52Z"/><path d="M142 70 C166 44 162 14 146 12 C126 14 114 34 112 52Z"/>`)
+      + P(2, `<path d="M68 114 C56 150 58 190 74 200 H126 C142 190 144 150 132 114Z"/>`)
+      + P(0, `<path d="M56 72 C58 40 142 40 144 72 C146 98 118 122 100 126 C82 122 54 98 56 72Z"/>`)
+      + `<g fill="#fff" stroke="none"><ellipse cx="78" cy="76" rx="16" ry="14"/><ellipse cx="122" cy="76" rx="16" ry="14"/><path d="M84 100 Q100 90 116 100 Q112 118 100 122 Q88 118 84 100Z"/></g>`
+      + ojos(80, 120, 77) + `<path d="M92 100 H108 Q106 109 100 110 Q94 109 92 100Z" fill="${INK}"/><path d="M90 114 Q100 120 110 114" fill="none" stroke-width="3"/>`
+      + P(4, `<path d="M26 156 H174 V194 H26Z"/>`) + `<path d="M34 164 H166 V187 H34Z" fill="#fff"/><path d="M50.500 164V187M67 164V187M83.500 164V187M100 164V187M116.500 164V187M133 164V187M149.500 164V187" stroke-width="2.500"/><g fill="${INK}" stroke="none"><path d="M46 164h9v13h-9zM62 164h9v13h-9zM95 164h9v13h-9zM112 164h9v13h-9zM128 164h9v13h-9z"/></g>`
+      + P(2, `<ellipse cx="62" cy="158" rx="12" ry="9"/><ellipse cx="138" cy="158" rx="12" ry="9"/>`) },
+  { id: 'leo', n: 'Leo', es: 'el jaguar', inst: 'la trompeta', parts: [['head', 'cabeza', '#f9b233'], ['ears', 'orejas', '#e08a14'], ['body', 'cuerpo', '#fbc65c'], ['hands', 'manos', '#f9b233'], ['trumpet', 'trompeta', '#ffe15a']],
+    svg: P(1, `<circle cx="56" cy="40" r="19"/><circle cx="144" cy="40" r="19"/>`)
+      + P(2, `<path d="M64 112 C50 150 54 190 70 200 H130 C146 190 150 150 136 112Z"/>`)
+      + P(0, `<path d="M46 72 C48 26 152 26 154 72 C156 108 130 126 100 126 C70 126 44 108 46 72Z"/>`)
+      + `<g fill="none" stroke-width="4"><path d="M92 38 q8 -7 16 0"/><path d="M76 46 q-2 -9 8 -10"/><path d="M124 46 q2 -9 -8 -10"/><path d="M54 74 q-3 9 4 14"/><path d="M146 74 q3 9 -4 14"/><path d="M66 140 q-6 6 0 12 M66 164 q-6 6 0 12 M134 140 q6 6 0 12 M134 166 q6 6 0 12"/></g>`
+      + `<path d="M100 92 C82 84 68 98 76 110 C84 120 96 116 100 112 C104 116 116 120 124 110 C132 98 118 84 100 92Z" fill="#fff"/>`
+      + ojos(74, 126, 72, 8) + `<path d="M90 86 H110 Q108 98 100 99 Q92 98 90 86Z" fill="#e0246e"/>`
+      + P(4, `<path d="M92 140 L150 146 L186 122 V186 L150 164 L92 166 Q84 153 92 140Z"/><path d="M106 138 h7 v-13 h-7z M121 140 h7 v-13 h-7z M136 141 h7 v-13 h-7z"/>`)
+      + P(3, `<circle cx="96" cy="158" r="12"/><circle cx="134" cy="160" r="12"/>`) },
+  { id: 'ruby', n: 'Ruby', es: 'la armadillo', inst: 'el güiro', parts: [['head', 'cabeza', '#e8b49a'], ['ears', 'orejas', '#d18a70'], ['shell', 'caparazón', '#a88ce0'], ['body', 'cuerpo', '#f3cdb9'], ['guiro', 'güiro', '#8fcb3a']],
+    svg: P(2, `<path d="M24 176 C10 96 50 44 100 44 C150 44 190 96 176 176 C150 200 50 200 24 176Z"/>`) + `<g fill="none" stroke-width="4"><path d="M20 140 Q100 108 180 140"/><path d="M26 112 Q100 78 174 112"/><path d="M42 82 Q100 54 158 82"/><path d="M20 164 Q100 136 180 164"/></g>`
+      + P(3, `<path d="M70 126 C62 156 62 192 76 200 H124 C138 192 138 156 130 126Z"/>`)
+      + P(1, `<path d="M74 74 C54 48 56 18 66 14 C82 18 92 42 92 62Z"/><path d="M126 74 C146 48 144 18 134 14 C118 18 108 42 108 62Z"/>`)
+      + P(0, `<path d="M64 84 C64 54 136 54 136 84 C136 104 118 112 114 126 Q110 142 100 142 Q90 142 86 126 C82 112 64 104 64 84Z"/>`)
+      + ojos(80, 120, 86) + `<path d="M91 126 Q100 120 109 126 Q107 136 100 136 Q93 136 91 126Z" fill="${INK}"/><path d="M76 72 Q100 60 124 72" fill="none" stroke-width="3"/>`
+      + P(4, `<path d="M52 170 C46 154 62 146 76 152 L140 152 C156 146 166 162 156 174 C148 186 134 178 124 180 L78 182 C68 186 56 182 52 170Z"/>`) + `<path d="M84 154V180M94 154V180M104 154V180M114 154V180M124 154V179" stroke-width="3"/><path d="M86 166 L160 126" stroke-width="6"/>`
+      + P(0, `<circle cx="60" cy="172" r="11"/><circle cx="152" cy="132" r="11"/>`) },
+  { id: 'luna', n: 'Luna', es: 'la quetzal', inst: 'el micrófono', parts: [['head', 'cabeza', '#18a84f'], ['wings', 'alas', '#0c7a4d'], ['body', 'cuerpo', '#e5262f'], ['tail', 'cola', '#19bfa5'], ['microphone', 'micrófono', '#f9b91a']],
+    svg: P(3, `<path d="M84 160 C70 184 58 200 30 208 C64 214 92 206 100 176Z"/><path d="M116 160 C130 184 142 200 170 208 C136 214 108 206 100 176Z"/>`)
+      + P(2, `<path d="M62 92 C52 140 70 184 100 186 C130 184 148 140 138 92Z"/>`)
+      + P(1, `<path d="M64 96 C34 112 28 150 46 178 C66 168 78 140 74 108Z"/><path d="M136 96 C166 112 172 150 154 178 C134 168 122 140 126 108Z"/>`)
+      + P(0, `<path d="M58 72 C56 46 66 34 72 32 L70 14 L84 26 L90 6 L100 24 L110 6 L116 26 L130 14 L128 32 C134 34 144 46 142 72 C142 98 124 112 100 112 C76 112 58 98 58 72Z"/>`)
+      + ojos(78, 122, 68, 8) + `<path d="M84 80 Q100 70 116 80 L100 100Z" fill="#ffcf33"/><path d="M86 82 H114" stroke-width="3"/>`
+      + `<path d="M100 142 V206 M80 206 H120" stroke-width="6"/>` + P(4, `<circle cx="100" cy="130" r="15"/>`) + `<path d="M88 124 H112 M86 131 H114 M89 138 H111" stroke-width="2.500"/>`
+      + P(1, `<path d="M52 150 C66 140 84 144 92 154 C80 166 62 168 50 164Z"/><path d="M148 150 C134 140 116 144 108 154 C120 166 138 168 150 164Z"/>`) }
+];
+const animal = (i, cols, extra = '') => {
+  const a = BANDA[i], c = cols || a.parts.map(p => p[2]);
+  return `<svg class="ani" viewBox="-4 -2 208 216" role="img" aria-label="${a.n}, ${a.es}" stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" style="${c.map((v, k) => `--p${k}:${v}`).join(';')}" ${extra}>${a.svg}</svg>`;
+};
+
+/* Cumbia original en la menor. Una capa por animal; se oyen solo las que ella ya ganó. */
+const Musica = (() => {
+  let ctx, master, noise, timer, step = 0, next = 0, playing = false, onStep = () => {};
+  let on = Array(8).fill(false);
+  const BPM = 94, S16 = 60 / BPM / 4;
+  const hz = m => 440 * 2 ** ((m - 69) / 12);
+  const CH = [[57, 60, 64], [62, 65, 69], [56, 59, 64], [57, 60, 64]];      // Am Dm E Am
+  const BAJO = [[45, 48, 52], [38, 41, 45], [40, 44, 47], [45, 52, 48]];
+  const FLAUTA = { 0: 76, 3: 74, 6: 72, 8: 74, 10: 72, 12: 69, 16: 77, 19: 76, 22: 74, 24: 76, 26: 74, 28: 69, 32: 76, 34: 74, 36: 71, 38: 74, 40: 72, 42: 71, 44: 68, 48: 69, 51: 72, 54: 76, 56: 81 };
+  const TROMPA = { 14: 69, 15: 71, 30: 74, 31: 76, 46: 71, 47: 74, 58: 76, 59: 76, 60: 74, 61: 72, 62: 71, 63: 68 };
+  const VOZ = [69, 74, 71, 72];
+  const init = () => {
+    if (!ctx) {
+      const C = window.AudioContext || window.webkitAudioContext; if (!C) return false;
+      ctx = new C(); master = ctx.createGain(); master.gain.value = .5;
+      const comp = ctx.createDynamicsCompressor(); master.connect(comp).connect(ctx.destination);
+      noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+      const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ctx.state !== 'running') ctx.resume();
+    return true;
+  };
+  const tono = (t, f, dur, { type = 'triangle', v = .2, a = .008, cut = 0, to = 0, vib = 0 } = {}) => {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t);
+    if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+    if (vib) { const l = ctx.createOscillator(), lg = ctx.createGain(); l.frequency.value = 5.5; lg.gain.value = f * vib; l.connect(lg).connect(o.frequency); l.start(t); l.stop(t + dur + .1); }
+    g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(.0008, t + dur);
+    let n = o; if (cut) { const fl = ctx.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = cut; o.connect(fl); n = fl; }
+    n.connect(g).connect(master); o.start(t); o.stop(t + dur + .05);
+  };
+  const ruido = (t, dur, f, v, type = 'bandpass') => {
+    const s = ctx.createBufferSource(), fl = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = noise; fl.type = type; fl.frequency.value = f; fl.Q.value = .8;
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0008, t + dur);
+    s.connect(fl).connect(g).connect(master); s.start(t, Math.random() * .5, dur + .05);
+  };
+  const golpe = (t, fuerte) => { tono(t, fuerte ? 150 : 260, fuerte ? .28 : .12, { type: 'sine', v: fuerte ? .9 : .4, to: fuerte ? 48 : 180 }); if (fuerte) ruido(t, .05, 1800, .15); };
+  const capa = [
+    (s, b, t) => { if (s % 8 === 0) golpe(t, true); if (s === 4 || s === 12) ruido(t, .13, 1900, .32); if (s === 6 || s === 14 || s === 15) tono(t, 320, .09, { type: 'sine', v: .28, to: 230 }); },
+    (s, b, t) => { const n = { 0: 0, 8: 1, 12: 2 }[s]; if (n != null) tono(t, hz(BAJO[b][n]), s === 0 ? .55 : .3, { type: 'triangle', v: .55, cut: 700 }); },
+    (s, b, t) => { if (s === 4 || s === 12 || s === 14) CH[b].forEach((m, i) => tono(t + i * .008, hz(m + 12), .16, { type: 'sawtooth', v: .07, cut: 2400 })); },
+    (s, b, t) => { const m = FLAUTA[b * 16 + s]; if (m) tono(t, hz(m + 12), .34, { type: 'sine', v: .2, a: .03, vib: .008 }); },
+    (s, b, t) => { if (s % 4 === 2) CH[b].forEach(m => tono(t, hz(m + 12), .1, { type: 'square', v: .035, cut: 1800 })); },
+    (s, b, t) => { const m = TROMPA[b * 16 + s]; if (m) tono(t, hz(m), .2, { type: 'sawtooth', v: .15, a: .02, cut: 2100 }); },
+    (s, b, t) => { if (s % 8 === 0) ruido(t, .15, 5200, .16); else if (s % 8 === 4 || s % 8 === 6) ruido(t, .05, 6200, .14); },
+    (s, b, t) => { if (s === 0) [0, -5].forEach(k => tono(t, hz(VOZ[b] + k), 2.3, { type: 'triangle', v: .09, a: .25, cut: 1100, vib: .006 })); }
+  ];
+  const tick = () => {
+    while (next < ctx.currentTime + .12) {
+      const s = step % 16, b = Math.floor(step / 16) % 4, t = next;
+      on.forEach((v, i) => v && capa[i](s, b, t));
+      if (s % 4 === 0) { const k = step / 4; setTimeout(() => playing && onStep(k), Math.max(0, (t - ctx.currentTime) * 1000)); }
+      next += S16; step++;
+    }
+  };
+  const stop = () => { playing = false; clearInterval(timer); };
+  const escala = [69, 72, 74, 76, 79, 81]; let nota = 0;
+  const TEMA = Object.values(FLAUTA);
+  return {
+    play(capas, cb) { if (!init()) return false; on = capas.slice(); onStep = cb || (() => {}); if (!playing) { playing = true; step = 0; next = ctx.currentTime + .06; timer = setInterval(tick, 30); } return true; },
+    stop, get playing() { return playing; }, set(i, v) { on[i] = v; }, get on() { return on; },
+    bien() { if (!init()) return; const t = ctx.currentTime, m = TEMA[nota++ % TEMA.length]; tono(t, hz(m), .3, { v: .22 }); tono(t + .09, hz(m + 12), .4, { type: 'sine', v: .16 }); },
+    casi() { if (!init()) return; tono(ctx.currentTime, hz(57), .22, { type: 'sine', v: .2 }); },
+    pulso(silabas, fuerte) { if (!init()) return; const t = ctx.currentTime + .05; for (let i = 0; i < silabas; i++) golpe(t + i * .28, i === fuerte); },
+    fin() { if (!init()) return; const t = ctx.currentTime; escala.forEach((m, i) => tono(t + i * .1, hz(m), .4, { v: .2 })); }
+  };
+})();
+
+/* CONTENIDO DEL CURSO. Formato:
+   w: [inglés, suena, español, dibujo]     s: [inglés, español]
+   g: [frase con [respuesta], 'otras|opciones', español, por qué]
+   ear: [palabra A, palabra B, qué es A, qué es B, pista]    beat: ['si-la-bas', índice fuerte, español]
+   tip: {h, p:[párrafos], cmp:[[español, inglés]], board:[[texto, suena, lo que se dice]]} */
+const PISOS = [
+{ t: 'Hola', d: 'Saludar, decir tu nombre, deletrear y contar.', L: [
+  { t: 'Saludar', goal: 'saludar, despedirte y dar las gracias',
+    w: [['hello','je-LOU','hola','👋'],['hi','jai','hola (con amigos)','🙋‍♀️'],['good morning','gud MOR-ning','buenos días','🌅'],['good night','gud NAIT','buenas noches (al irte a dormir)','🌙'],
+        ['bye','bai','adiós','🚪'],['please','pliiz','por favor','🙏'],['thank you','THENK iu','gracias','💛'],['sorry','SA-ri','perdón','😅']],
+    tip: { h: 'La h sí suena', p: ['En español la h es muda. En inglés casi siempre se oye: es un airecito suave, como cuando empañas un espejo.', 'Prueba con la mano frente a la boca: si dices "hello" y sientes aire, está bien.'], cmp: [['hola (la h no suena)','hello (la h sí suena)'],['hola','hi']] },
+    s: [['Hello, Lola!','¡Hola, Lola!'],['Good morning, Max!','¡Buenos días, Max!'],['Yes, please.','Sí, por favor.'],['No, thank you.','No, gracias.'],['Good night, Mia. Bye!','Buenas noches, Mia. ¡Adiós!']],
+    g: [['Good [morning], Max!','night|bye','¡Buenos días, Max!','"Morning" es la mañana. "Night" es la noche.'],['Yes, [please].','sorry|bye','Sí, por favor.','"Please" es por favor.'],['[Thank] you, Tito.','Good|Hello','Gracias, Tito.','"Gracias" siempre son dos palabras: thank you.']],
+    ear: ['hello','yellow','hola','amarillo','"Hello" empieza con aire. "Yellow" empieza como "ie".'], beat: ['he-llo',1,'hola'] },
+  { t: 'Me llamo', goal: 'decir tu nombre y preguntar el de alguien',
+    w: [['name','neim','nombre','🏷️'],['my','mai','mi','🙋‍♀️'],['your','ior','tu','🫵'],['I am','AI am','yo soy, yo estoy','😊'],['what','uat','qué, cuál','❓'],['how','jau','cómo','🤔'],['fine','fain','bien','👍'],['nice to meet you','nais tu MIIT iu','mucho gusto','🤝']],
+    tip: { h: 'I am se encoge: I’m', p: ['Al hablar, la gente junta las palabras para ir más rápido. "I am" se vuelve "I’m" y suena "aim".', 'Significan lo mismo. Puedes usar las dos. La "I" (yo) siempre va con mayúscula.'], cmp: [['Yo soy Lola.','I am Lola. = I’m Lola.'],['¿Cuál es tu nombre?','What is your name? = What’s your name?']] },
+    s: [['What is your name?','¿Cómo te llamas?'],['My name is Lola.','Me llamo Lola.'],['How are you?','¿Cómo estás?'],['I am fine, thank you.','Estoy bien, gracias.'],['Nice to meet you!','¡Mucho gusto!']],
+    g: [['My [name] is Lola.','fine|what','Me llamo Lola.','En inglés dices "mi nombre es": my name is.'],['[How] are you?','What|My','¿Cómo estás?','"How" es cómo. "What" es qué.'],['What is [your] name?','my|I','¿Cómo te llamas?','"Your" es tu. "My" es mi.']],
+    ear: ['my','name','mi','nombre','"My" termina en "ai". "Name" termina con la boca cerrada en m.'] },
+  { t: 'El abecedario', goal: 'decir las letras y deletrear tu nombre',
+    w: [['A','ei','la letra A','🅰️'],['E','ii','la letra E','📧'],['I','ai','la letra I','ℹ️'],['G','yii','la letra G','🎸'],['J','yei','la letra J','🧃'],['H','eich','la letra H','🏠'],['letter','LE-ter','letra','🔤'],['spell','spel','deletrear','✍️']],
+    tip: { h: 'Las letras tramposas', p: ['Tres vocales confunden a todo el mundo, porque se llaman como otra letra en español. La E se dice "ii" y la I se dice "ai".', 'Toca cada letra para oírla. Luego busca las de tu nombre y dilas en orden.'],
+      board: [['A','ei'],['B','bii'],['C','sii'],['D','dii'],['E','ii'],['F','ef'],['G','yii'],['H','eich'],['I','ai'],['J','yei'],['K','kei'],['L','el'],['M','em'],['N','en'],['O','ou'],['P','pii'],['Q','kiu'],['R','ar'],['S','es'],['T','tii'],['U','iu'],['V','vii'],['W','DA-bol iu'],['X','eks'],['Y','uai'],['Z','zii']] },
+    s: [['How do you spell your name?','¿Cómo se deletrea tu nombre?'],['My name is Mia: M, I, A.','Me llamo Mia: M, I, A.'],['It starts with the letter J.','Empieza con la letra J.']],
+    g: [['How do you [spell] your name?','fine|letter','¿Cómo se deletrea tu nombre?','"Spell" es la acción de deletrear.'],['It starts with the [letter] G.','name|spell','Empieza con la letra G.','"Letter" es letra.']],
+    ear: ['E','I','la letra E (suena "ii")','la letra I (suena "ai")','La letra E suena "ii". La letra I suena "ai".'] },
+  { t: 'Números y edad', goal: 'contar hasta doce y decir tu edad',
+    w: [['one','uan','uno','1️⃣'],['two','tuu','dos','2️⃣'],['three','thrii','tres','3️⃣'],['four','for','cuatro','4️⃣'],['five','faiv','cinco','5️⃣'],['six','siks','seis','6️⃣'],['seven','SE-ven','siete','7️⃣'],['eight','eit','ocho','8️⃣'],['nine','nain','nueve','9️⃣'],['ten','ten','diez','🔟'],['eleven','i-LE-ven','once','🕚'],['twelve','tuelv','doce','🎂']],
+    tip: { h: 'En inglés tú eres tu edad', p: ['En español tienes años. En inglés eres años: se usa "I am", no "I have".', '"How old are you?" quiere decir: ¿qué tan grande eres?'], cmp: [['Tengo doce años.','I am twelve.'],['¿Cuántos años tienes?','How old are you?']] },
+    s: [['How old are you?','¿Cuántos años tienes?'],['I am twelve.','Tengo doce años.'],['Max is five.','Max tiene cinco años.'],['One, two, three, go!','¡Uno, dos, tres, ya!']],
+    g: [['I [am] twelve.','have|is','Tengo doce años.','Para la edad se usa "I am". "I have twelve" suena a que tienes doce cosas.'],['How [old] are you?','name|fine','¿Cuántos años tienes?','"Old" habla de la edad.'],['Lola [is] ten.','am|have','Lola tiene diez años.','Con otra persona se usa "is".']],
+    ear: ['three','tree','tres','árbol','En "three" sacas tantito la lengua entre los dientes.'], beat: ['e-le-ven',1,'once'] }],
+  story: { t: 'Lola toca la puerta', lines: [['Knock, knock! Hello!','¡Toc, toc! ¡Hola!'],['My name is Lola.','Me llamo Lola.'],['I am eleven.','Tengo once años.'],['I have four drums.','Tengo cuatro tambores.'],['Good morning, Max! How are you?','¡Buenos días, Max! ¿Cómo estás?'],['I am fine, thank you!','¡Estoy bien, gracias!']],
+    q: [['¿Cuántos años tiene Lola?','Once','Doce','Cuatro'],['¿Cuántos tambores tiene?','Cuatro','Cinco','Once'],['¿Cómo está Max?','Bien','Cansado','Enojado']] },
+  chat: [['Hello! I am Lola. What is your name?','¡Hola! Soy Lola. ¿Cómo te llamas?',[['My name is {name}.','Me llamo {name}.'],['I am twelve.','Tengo doce años.','Lola te preguntó tu nombre, no tu edad.']]],
+    ['Nice to meet you! How are you?','¡Mucho gusto! ¿Cómo estás?',[['I am fine, thank you.','Estoy bien, gracias.'],['Good night.','Buenas noches.','Eso es para irte a dormir. Lola quiere saber cómo estás.']]],
+    ['How old are you?','¿Cuántos años tienes?',[['I am twelve.','Tengo doce años.'],['I have twelve.','Tengo doce (cosas).','En inglés eres tu edad: I am twelve.']]],
+    ['Do you want to play the drums?','¿Quieres tocar el tambor?',[['Yes, please!','¡Sí, por favor!'],['Sorry, bye.','Perdón, adiós.','¡No te vayas! Lola te está invitando.']]]] },
+
+{ t: 'Mi gente', d: 'Hablar de tu familia y tus amigos, y hacer preguntas de sí o no.', L: [
+  { t: 'Él, ella, nosotros', goal: 'decir quién es quién y cómo está',
+    w: [['he','jii','él','👦'],['she','shii','ella','👧'],['it','it','eso (cosa o animal)','📦'],['we','uii','nosotros, nosotras','👭'],['they','thei','ellos, ellas','👨‍👩‍👧'],['friend','frend','amigo, amiga','🧑‍🤝‍🧑'],['happy','JA-pi','feliz','😄'],['tired','TAI-erd','cansado, cansada','😴']],
+    tip: { h: 'Un solo verbo para ser y estar', p: ['"Ser" y "estar" son el mismo verbo en inglés: "to be". Cambia según la persona.', 'En español puedes decir "Está feliz" sin decir quién. En inglés siempre dices quién: "She is happy".'], cmp: [['yo soy, estoy','I am'],['tú eres, ustedes son','you are'],['él, ella, eso','he is, she is, it is'],['nosotros, ellos','we are, they are']] },
+    s: [['She is happy.','Ella está feliz.'],['He is my friend.','Él es mi amigo.'],['We are a band.','Somos una banda.'],['They are tired.','Ellos están cansados.'],['It is my guitar.','Es mi guitarra.']],
+    g: [['She [is] happy.','am|are','Ella está feliz.','he, she, it van con "is".'],['We [are] friends.','is|am','Somos amigas.','we, you, they van con "are".'],['I [am] tired.','is|are','Estoy cansada.','"am" es solo para I (yo).'],['[It] is my drum.','We|They','Es mi tambor.','Una cosa es "it". Siempre hay que decirlo.']],
+    ear: ['he','she','él','ella','"She" empieza como cuando pides silencio: shhh.'], beat: ['ha-ppy',0,'feliz'] },
+  { t: 'Mi familia', goal: 'presentar a tu familia',
+    w: [['mother','MA-ther','mamá, madre','👩'],['father','FA-ther','papá, padre','👨'],['sister','SIS-ter','hermana','👧'],['brother','BRA-ther','hermano','👦'],['grandmother','GRAND-ma-ther','abuela','👵'],['grandfather','GRAND-fa-ther','abuelo','👴'],['his','jiz','su (de él)','👉👦'],['her','jer','su (de ella)','👉👧']],
+    tip: { h: 'El sonido th', p: ['Pon la punta de la lengua entre los dientes y sopla. Parece que ceceas, y está perfecto.', '"Su" en español no dice de quién. En inglés sí: "his" si es de él, "her" si es de ella.'], cmp: [['su nombre (de él)','his name'],['su nombre (de ella)','her name']] },
+    s: [['This is my mother.','Ella es mi mamá.'],['Her name is Ana.','Se llama Ana.'],['My brother is ten.','Mi hermano tiene diez años.'],['His name is Max.','Se llama Max.'],['I love my family.','Amo a mi familia.']],
+    g: [['She is my sister. [Her] name is Ana.','His|He','Es mi hermana. Se llama Ana.','Es de ella: her.'],['He is my father. [His] name is Leo.','Her|She','Es mi papá. Se llama Leo.','Es de él: his.'],['This is my [mother].','brother|father','Ella es mi mamá.','"Mother" es mamá.']],
+    ear: ['his','her','su (de él)','su (de ella)','"His" termina zumbando como abeja: zzz.'], beat: ['mo-ther',0,'mamá'] },
+  { t: 'Preguntar y decir no', goal: 'hacer preguntas de sí o no y contestar',
+    w: [['yes','ies','sí','✅'],['no','nou','no','❌'],['not','nat','no (dentro de la frase)','🚫'],['student','STU-dent','estudiante','🎒'],['teacher','TII-cher','maestro, maestra','👩‍🏫'],['hungry','JAN-gri','con hambre','🍽️'],['sad','sad','triste','😢'],['ready','RE-di','listo, lista','🏁']],
+    tip: { h: 'Para preguntar, voltea las dos primeras', p: ['En español preguntas con la voz. En inglés, además, cambias el orden: el verbo pasa al frente.', 'Para decir que no, agrega "not" después de am, is o are.'], cmp: [['Estás lista.','You are ready.'],['¿Estás lista?','Are you ready?'],['No estoy lista.','I am not ready.']] },
+    s: [['Are you hungry?','¿Tienes hambre?'],['Yes, I am.','Sí.'],['She is not sad.','Ella no está triste.'],['Is he your teacher?','¿Él es tu maestro?'],['We are ready!','¡Estamos listas!']],
+    g: [['[Are] you ready?','Is|Am','¿Estás lista?','Con "you" se usa "are", y en la pregunta va primero.'],['He is [not] sad.','no|yes','Él no está triste.','Dentro de la frase se usa "not", no "no".'],['[Is] she a student?','Are|Am','¿Ella es estudiante?','Con "she" se usa "is".']],
+    ear: ['no','not','no','no (dentro de la frase)','"Not" termina con un golpecito de t.'], beat: ['tea-cher',0,'maestra'] },
+  { t: 'Un gato, dos gatos', goal: 'hablar de uno o de muchos animales',
+    w: [['cat','kat','gato','🐱'],['dog','dog','perro','🐶'],['bird','berd','pájaro','🐦'],['fish','fish','pez','🐟'],['rabbit','RA-bit','conejo','🐰'],['horse','jors','caballo','🐴'],['elephant','E-le-fant','elefante','🐘'],['ant','ant','hormiga','🐜']],
+    tip: { h: 'a, an y la s', p: ['"Un" y "una" son lo mismo en inglés: "a". Si la palabra empieza con sonido de vocal, se usa "an" para que no choquen.', 'Para muchos, casi siempre agregas una s. La s final se tiene que oír.'], cmp: [['un gato, una gata','a cat'],['un elefante','an elephant'],['dos gatos','two cats']] },
+    s: [['It is an elephant.','Es un elefante.'],['I have two cats and a dog.','Tengo dos gatos y un perro.'],['Is it a bird?','¿Es un pájaro?'],['They are horses.','Son caballos.'],['The rabbit is my friend.','El conejo es mi amigo.']],
+    g: [['It is [an] elephant.','a|two','Es un elefante.','"Elephant" empieza con vocal: an.'],['It is [a] rabbit.','an|three','Es un conejo.','"Rabbit" empieza con consonante: a.'],['I have three [birds].','bird|a bird','Tengo tres pájaros.','Son varios, así que lleva s.']],
+    ear: ['cat','cats','un gato','varios gatos','Escucha el final: ¿se oye la s?'], beat: ['e-le-phant',0,'elefante'] }],
+  story: { t: 'La familia de Max', lines: [['This is my family.','Esta es mi familia.'],['My mother is a teacher.','Mi mamá es maestra.'],['My father is a cook. He is always hungry!','Mi papá es cocinero. ¡Siempre tiene hambre!'],['I have two sisters.','Tengo dos hermanas.'],['We have a rabbit. His name is Taco.','Tenemos un conejo. Se llama Taco.'],['We are very happy.','Somos muy felices.']],
+    q: [['¿Quién es maestra?','Su mamá','Su hermana','Su abuela'],['¿Cuántas hermanas tiene Max?','Dos','Una','Tres'],['¿Qué animal se llama Taco?','Un conejo','Un perro','Un pez']] },
+  chat: [['Hi! I am Max. Are you a student?','¡Hola! Soy Max. ¿Eres estudiante?',[['Yes, I am.','Sí.'],['Yes, she is.','Sí, ella sí.','Max te pregunta por ti: contesta con "I am".']]],
+    ['This is my sister. Her name is Kira.','Ella es mi hermana. Se llama Kira.',[['Nice to meet you, Kira!','¡Mucho gusto, Kira!'],['He is sad.','Él está triste.','Te la está presentando. Lo normal es decir "mucho gusto".']]],
+    ['Is she your friend?','¿Ella es tu amiga?',[['Yes, she is my friend.','Sí, es mi amiga.'],['It is a fish.','Es un pez.','Max pregunta por una persona: she.']]],
+    ['I am hungry. Are you hungry?','Tengo hambre. ¿Tú tienes hambre?',[['No, I am not.','No.'],['I am no hungry.','(así no se dice)','Dentro de la frase se usa "not": I am not hungry.']]]] },
+
+{ t: 'Colores y cosas', d: 'Describir cómo son las cosas y decir dónde están.', L: [
+  { t: 'Los colores', goal: 'decir de qué color es algo',
+    w: [['red','red','rojo','🔴'],['blue','bluu','azul','🔵'],['yellow','IE-lou','amarillo','🟡'],['green','griin','verde','🟢'],['orange','O-rinch','anaranjado','🟠'],['purple','PER-pol','morado','🟣'],['black','blak','negro','⚫'],['white','uait','blanco','⚪'],['brown','braun','café (color)','🟤'],['pink','pink','rosa','🩷']],
+    tip: { h: 'El color va antes', p: ['En español dices "guitarra roja". En inglés va al revés: primero cómo es, luego qué es.', 'Y los colores nunca llevan s, aunque sean muchas cosas.'], cmp: [['una guitarra roja','a red guitar'],['dos guitarras rojas','two red guitars']] },
+    s: [['It is a blue bird.','Es un pájaro azul.'],['My guitar is red.','Mi guitarra es roja.'],['The cat is black and white.','El gato es blanco y negro.'],['I have a pink rabbit.','Tengo un conejo rosa.']],
+    g: [['It is a [red guitar].','guitar red|reds guitar','Es una guitarra roja.','Primero el color, luego la cosa.'],['Two [green] birds.','greens|a green','Dos pájaros verdes.','El color no lleva s.']],
+    paint: [2, [['ears','blue'],['guitar','red'],['tail','green']]], beat: ['yel-low',0,'amarillo'] },
+  { t: 'La cara y el cuerpo', goal: 'describir cómo es alguien',
+    w: [['eyes','aiz','ojos','👀'],['ears','iirz','orejas','👂'],['nose','nouz','nariz','👃'],['mouth','mauth','boca','👄'],['hair','jer','pelo','💇‍♀️'],['head','jed','cabeza','🗣️'],['hands','jandz','manos','🤲'],['tail','teil','cola (de animal)','🐕'],['big','big','grande','🐋'],['small','smol','pequeño, pequeña','🐭'],['long','long','largo, larga','📏']],
+    tip: { h: 'have y has', p: ['"Tener" es "have". Pero con he, she o it cambia a "has".', 'Para describir a alguien di: persona + has + cómo es + qué es.'], cmp: [['Tengo ojos cafés.','I have brown eyes.'],['Ella tiene pelo largo.','She has long hair.']] },
+    s: [['I have brown eyes.','Tengo ojos cafés.'],['She has long hair.','Ella tiene el pelo largo.'],['Max has big ears.','Max tiene orejas grandes.'],['The cat has a small nose.','El gato tiene una nariz pequeña.'],['We have two hands.','Tenemos dos manos.']],
+    g: [['She [has] black hair.','have|is','Ella tiene el pelo negro.','he, she, it: has.'],['I [have] two hands.','has|am','Tengo dos manos.','I, you, we, they: have.'],['He has a [big mouth].','mouth big|bigs mouth','Tiene una boca grande.','Primero cómo es, luego qué es.']],
+    paint: [1, [['ears','pink'],['head','brown'],['hair','purple']]], ear: ['ears','eyes','orejas','ojos','"Ears" suena "iirz". "Eyes" suena "aiz".'] },
+  { t: '¿Dónde está?', goal: 'encontrar cosas y decir dónde están',
+    w: [['where','uer','dónde','🗺️'],['in','in','en, adentro de','📥'],['on','on','en, encima de','🔝'],['under','AN-der','debajo de','⬇️'],['next to','NEKST tu','al lado de','↔️'],['book','buk','libro','📕'],['backpack','BAK-pak','mochila','🎒'],['phone','foun','teléfono','📱'],['table','TEI-bol','mesa','🍽️'],['chair','cher','silla','🪑']],
+    tip: { h: 'in, on, under', lugar: true, p: ['En español "en" sirve para casi todo. En inglés eliges según el lugar: adentro es "in", encima es "on", abajo es "under".'], cmp: [['en la mochila','in the backpack'],['en la mesa','on the table'],['debajo de la mesa','under the table']] },
+    s: [['Where is my phone?','¿Dónde está mi teléfono?'],['It is in the backpack.','Está en la mochila.'],['The cat is under the table.','El gato está debajo de la mesa.'],['The book is on the chair.','El libro está en la silla.'],['Max is next to Tito.','Max está al lado de Tito.']],
+    g: [['The phone is [in] the backpack.','on|under','El teléfono está adentro de la mochila.','Adentro es "in".'],['The book is [on] the table.','in|under','El libro está encima de la mesa.','Encima es "on".'],['[Where] is the dog?','What|How','¿Dónde está el perro?','"Where" pregunta por el lugar.']],
+    beat: ['back-pack',0,'mochila'] },
+  { t: 'Mi casa', goal: 'contar qué hay en tu casa',
+    w: [['house','jaus','casa','🏠'],['bedroom','BED-rum','recámara','🛏️'],['kitchen','KI-chen','cocina','🍳'],['bathroom','BATH-rum','baño','🚿'],['window','UIN-dou','ventana','🪟'],['door','dor','puerta','🚪'],['there is','ther IZ','hay (uno)','☝️'],['there are','ther AR','hay (varios)','✌️']],
+    tip: { h: '"Hay" se dice de dos formas', p: ['Si hay una cosa: "there is". Si hay varias: "there are".', 'Para preguntar, voltéalo: "Is there…?", "Are there…?"'], cmp: [['Hay un gato.','There is a cat.'],['Hay dos gatos.','There are two cats.'],['¿Hay un baño?','Is there a bathroom?']] },
+    s: [['There is a cat in the kitchen.','Hay un gato en la cocina.'],['There are two windows.','Hay dos ventanas.'],['Is there a bathroom?','¿Hay un baño?'],['My bedroom is small.','Mi recámara es pequeña.'],['The door is green.','La puerta es verde.']],
+    g: [['There [is] a dog in my house.','are|has','Hay un perro en mi casa.','Un perro es uno: there is.'],['There [are] three chairs.','is|have','Hay tres sillas.','Son tres: there are.'],['The fish is in the [kitchen].','window|door','El pez está en la cocina.','"Kitchen" es cocina.']],
+    ear: ['kitchen','chicken','cocina','pollo','"Kitchen" empieza con k. "Chicken" empieza con ch.'], beat: ['kit-chen',0,'cocina'] }],
+  story: { t: '¿Dónde está la guitarra?', lines: [['Tito is sad. Where is his guitar?','Tito está triste. ¿Dónde está su guitarra?'],['It is a big orange guitar.','Es una guitarra grande, anaranjada.'],['Is it under the bed? No.','¿Está debajo de la cama? No.'],['Is it in the kitchen? No.','¿Está en la cocina? No.'],['Look! There is a cat on the chair.','¡Mira! Hay un gato en la silla.'],['The guitar is next to the cat!','¡La guitarra está al lado del gato!']],
+    q: [['¿De qué color es la guitarra?','Anaranjada','Roja','Azul'],['¿Quién está en la silla?','Un gato','Tito','Un perro'],['¿Dónde estaba la guitarra?','Al lado del gato','Debajo de la cama','En la cocina']] },
+  chat: [['Hi, I am Tito. Do you have a pet?','Hola, soy Tito. ¿Tienes mascota?',[['Yes, I have a dog.','Sí, tengo un perro.'],['Yes, I has a dog.','(así no se dice)','Con "I" se usa "have": I have a dog.']]],
+    ['What color is it?','¿De qué color es?',[['It is black and white.','Es blanco y negro.'],['It is under the table.','Está debajo de la mesa.','Tito preguntó el color, no el lugar.']]],
+    ['Where is my backpack?','¿Dónde está mi mochila?',[['It is on the chair.','Está en la silla.'],['It is purple.','Es morada.','"Where" pregunta dónde.']]],
+    ['Thank you! Is there a guitar in the house?','¡Gracias! ¿Hay una guitarra en la casa?',[['Yes, there is a red guitar.','Sí, hay una guitarra roja.'],['Yes, there are guitar red.','(así no se dice)','Es una, así que "there is", y el color va antes: a red guitar.']]]] },
+
+{ t: 'Lo que me gusta', d: 'Hablar de tus gustos, lo que haces y tu semana.', L: [
+  { t: 'Me gusta, no me gusta', goal: 'decir qué comida te gusta y cuál no',
+    w: [['like','laik','gustar (me gusta)','👍'],['love','lav','encantar, amar','❤️'],['apple','A-pol','manzana','🍎'],['bread','bred','pan','🍞'],['cheese','chiiz','queso','🧀'],['chicken','CHI-ken','pollo','🍗'],['water','UO-ter','agua','💧'],['milk','milk','leche','🥛'],['ice cream','AIS kriim','helado','🍦'],['but','bat','pero','✋']],
+    tip: { h: 'Yo gusto las manzanas', p: ['En español "me gustan las manzanas". En inglés lo dices directo: "I like apples" (yo + gusto + manzanas).', 'Para decir que no, pon "don’t" antes: "I don’t like milk".'], cmp: [['Me gustan las manzanas.','I like apples.'],['No me gusta la leche.','I don’t like milk.']] },
+    s: [['I like apples.','Me gustan las manzanas.'],['I don’t like milk.','No me gusta la leche.'],['I love ice cream!','¡Me encanta el helado!'],['Do you like cheese?','¿Te gusta el queso?'],['I like chicken, but I don’t like bread.','Me gusta el pollo, pero no me gusta el pan.']],
+    g: [['I [like] apples.','am like|likes','Me gustan las manzanas.','Con "I" es directo: I like.'],['I [don’t] like milk.','not|no','No me gusta la leche.','Con verbos como "like", el no se dice "don’t".'],['I like bread, [but] I don’t like cheese.','and|or','Me gusta el pan, pero no el queso.','"But" es pero.']],
+    ear: ['milk','cheese','leche','queso','"Cheese" es la palabra que se dice para salir sonriendo en las fotos.'], beat: ['wa-ter',0,'agua'] },
+  { t: 'Lo que hago', goal: 'contar qué haces tú y qué hacen otros',
+    w: [['play','plei','jugar, tocar un instrumento','🎮'],['draw','dro','dibujar','✏️'],['dance','dans','bailar','💃'],['sing','sing','cantar','🎤'],['listen to music','LI-sen tu MIU-zik','escuchar música','🎧'],['read','riid','leer','📖'],['run','ran','correr','🏃‍♀️'],['every day','EV-ri dei','todos los días','📅']],
+    tip: { h: 'La s de él y ella', p: ['El verbo casi no cambia: I play, you play, we play, they play. Solo con he, she o it le pones una s.', 'Esa s chiquita se le olvida a todos. Tú vas a ser la que sí la dice.'], cmp: [['Yo bailo.','I dance.'],['Ella baila.','She dances.'],['Ellos bailan.','They dance.']] },
+    s: [['I play video games.','Juego videojuegos.'],['She draws animals.','Ella dibuja animales.'],['He sings in a band.','Él canta en una banda.'],['We listen to music.','Escuchamos música.'],['Mia dances every day.','Mia baila todos los días.']],
+    g: [['She [sings] very well.','sing|singing','Ella canta muy bien.','she lleva s: sings.'],['They [play] the drums.','plays|playing','Ellos tocan el tambor.','they no lleva s.'],['He [draws] a horse.','draw|drawing','Él dibuja un caballo.','he lleva s: draws.']],
+    ear: ['dance','dances','bailo, bailan','baila (él, ella)','Escucha si al final hay una sílaba más.'], beat: ['mu-sic',0,'música'] },
+  { t: '¿Hablas inglés?', goal: 'preguntar lo que alguien hace',
+    w: [['do','duu','palabra para preguntar (yo, tú, ellos)','🔑'],['does','daz','palabra para preguntar (él, ella)','🗝️'],['live','liv','vivir','🏘️'],['speak','spiik','hablar un idioma','🗣️'],['want','uant','querer','🌠'],['study','STA-di','estudiar','📚'],['school','skuul','escuela','🏫'],['English','ING-glish','inglés','🇬🇧'],['Spanish','SPA-nish','español','🇲🇽']],
+    tip: { h: 'do es la llave de la pregunta', p: ['"Do" no se traduce. Es una llave: la pones al principio y la frase se vuelve pregunta.', 'Con he, she, it la llave es "does", y como ella ya trae la s, el verbo se queda sin s.'], cmp: [['¿Hablas inglés?','Do you speak English?'],['¿Ella habla inglés?','Does she speak English?'],['Ella no habla inglés.','She doesn’t speak English.']] },
+    s: [['Do you speak English?','¿Hablas inglés?'],['Yes, I do.','Sí.'],['I speak Spanish and English.','Hablo español e inglés.'],['Where do you live?','¿Dónde vives?'],['She doesn’t live here.','Ella no vive aquí.']],
+    g: [['[Do] you like music?','Does|Are','¿Te gusta la música?','Con "you" se usa "do".'],['[Does] she speak Spanish?','Do|Is','¿Ella habla español?','Con "she" se usa "does".'],['Does he [live] here?','lives|living','¿Él vive aquí?','"Does" ya trae la s, el verbo ya no la lleva.']],
+    ear: ['live','leave','vivir','irse','"Live" es cortita. En "leave" la i es larga y sonríes.'], beat: ['Eng-lish',0,'inglés'] },
+  { t: 'Mi semana', goal: 'contar tu día con horas y días',
+    w: [['wake up','ueik AP','despertarse','⏰'],['have breakfast','jav BREK-fast','desayunar','🥣'],['go to school','gou tu SKUUL','ir a la escuela','🚌'],['do my homework','duu mai JOUM-uerk','hacer mi tarea','📝'],['go to bed','gou tu BED','irse a dormir','🛌'],['o’clock','o-KLAK','en punto','🕕'],['Monday','MAN-dei','lunes','📆'],['Friday','FRAI-dei','viernes','🎉']],
+    tip: { h: 'at para la hora, on para el día', p: ['Con la hora usa "at". Con el día usa "on". Los días siempre llevan mayúscula.', 'Toca cada día para oírlo.'], cmp: [['a las seis','at six o’clock'],['el lunes','on Monday']],
+      board: [['Monday','MAN-dei'],['Tuesday','TUUZ-dei'],['Wednesday','UENZ-dei'],['Thursday','THERZ-dei'],['Friday','FRAI-dei'],['Saturday','SA-ter-dei'],['Sunday','SAN-dei']] },
+    s: [['I wake up at six o’clock.','Me despierto a las seis en punto.'],['I go to school on Monday.','Voy a la escuela el lunes.'],['She has breakfast at seven.','Ella desayuna a las siete.'],['I do my homework every day.','Hago mi tarea todos los días.'],['We go to bed at ten.','Nos dormimos a las diez.']],
+    g: [['I wake up [at] seven.','on|in','Me despierto a las siete.','Con la hora: at.'],['I dance [on] Friday.','at|in','Bailo el viernes.','Con el día: on.'],['She [goes] to bed at nine.','go|going','Ella se duerme a las nueve.','she: goes.']],
+    ear: ['Tuesday','Thursday','martes','jueves','En "Thursday" sale la lengua entre los dientes.'], beat: ['break-fast',0,'desayuno'] }],
+  story: { t: 'Un día con Mia', lines: [['Mia wakes up at five o’clock.','Mia se despierta a las cinco en punto.'],['She drinks water and eats flowers.','Toma agua y come flores.'],['She doesn’t like milk.','No le gusta la leche.'],['On Monday she studies music at school.','El lunes estudia música en la escuela.'],['On Friday she plays the flute in the band.','El viernes toca la flauta en la banda.'],['She loves Friday!','¡Le encanta el viernes!']],
+    q: [['¿A qué hora se despierta Mia?','A las cinco','A las seis','A las diez'],['¿Qué no le gusta?','La leche','El agua','La música'],['¿Qué día toca con la banda?','El viernes','El lunes','El domingo']] },
+  chat: [['Hello! I am Mia. Do you like music?','¡Hola! Soy Mia. ¿Te gusta la música?',[['Yes, I love music!','¡Sí, me encanta la música!'],['Yes, I am music.','Sí, soy música.','¡Qué poético! Pero para gustos usa "I like" o "I love".']]],
+    ['What do you do on Saturday?','¿Qué haces los sábados?',[['I play video games and draw.','Juego videojuegos y dibujo.'],['I am twelve.','Tengo doce años.','Mia pregunta qué haces, no tu edad.']]],
+    ['Does your friend like ice cream?','¿A tu amiga le gusta el helado?',[['Yes, she loves ice cream.','Sí, le encanta el helado.'],['Yes, she love ice cream.','(falta algo)','Con "she" el verbo lleva s: she loves.']]],
+    ['Me too! Where do you live?','¡A mí también! ¿Dónde vives?',[['I live in Mexico.','Vivo en México.'],['I live at six o’clock.','Vivo a las seis en punto.','Eso es una hora. Mia pregunta el lugar.']]]] },
+
+{ t: 'Pregunta lo que sea', d: 'Preguntar, pedir ayuda y salvarte cuando no entiendes.', L: [
+  { t: 'Palabras para preguntar', goal: 'preguntar quién, cuándo, dónde y por qué',
+    w: [['who','juu','quién','🕵️‍♀️'],['when','uen','cuándo','📅'],['why','uai','por qué','🤷‍♀️'],['because','bi-KOZ','porque','💡'],['how many','jau ME-ni','cuántos, cuántas','🔢'],['concert','KAN-sert','concierto','🎶'],['question','KUES-chon','pregunta','❓']],
+    tip: { h: 'La receta de la pregunta', p: ['Casi todas las preguntas siguen este orden: palabra de pregunta + do o is + persona + lo demás.', 'En español "por qué" y "porque" se parecen. En inglés son muy distintas: "why" y "because".'], cmp: [['¿Dónde vives?','Where + do + you + live?'],['¿Cuándo es el concierto?','When + is + the concert?']] },
+    s: [['Who is your teacher?','¿Quién es tu maestra?'],['When is the concert?','¿Cuándo es el concierto?'],['Why are you happy?','¿Por qué estás feliz?'],['Because it is Friday!','¡Porque es viernes!'],['How many cats do you have?','¿Cuántos gatos tienes?']],
+    g: [['[Who] is that girl?','When|Why','¿Quién es esa niña?','"Who" pregunta por personas.'],['[When] is the party?','Who|How many','¿Cuándo es la fiesta?','"When" pregunta por el tiempo.'],['I am sad [because] it is Monday.','why|when','Estoy triste porque es lunes.','Para dar la razón: because.']],
+    ear: ['who','how','quién','cómo','"Who" suena "juu". "How" suena "jau".'], beat: ['be-cause',1,'porque'] },
+  { t: 'Sé hacer', goal: 'decir qué puedes hacer y qué no',
+    w: [['can','kan','poder, saber hacer','💪'],['can’t','kant','no poder, no saber','🙅‍♀️'],['swim','suim','nadar','🏊‍♀️'],['jump','yamp','saltar','🦘'],['cook','kuk','cocinar','👩‍🍳'],['ride a bike','RAID a baik','andar en bici','🚲'],['fast','fast','rápido','⚡'],['help','jelp','ayudar','🛟']],
+    tip: { h: 'can nunca cambia', p: ['Buenas noticias: "can" es igual para todos. Ni s, ni do, ni nada.', 'Truco para que te entiendan: "can" se dice bajito y rápido ("ken"). "Can’t" se dice fuerte. Lo fuerte avisa que es un no.'], cmp: [['Sé nadar.','I can swim.'],['Ella no sabe nadar.','She can’t swim.'],['¿Me ayudas?','Can you help me?']] },
+    s: [['I can swim.','Sé nadar.'],['He can’t cook.','Él no sabe cocinar.'],['Can you ride a bike?','¿Sabes andar en bici?'],['She can run very fast.','Ella puede correr muy rápido.'],['Can you help me, please?','¿Me puedes ayudar, por favor?']],
+    g: [['She can [swim].','swims|swimming','Ella sabe nadar.','Después de "can" el verbo va solito, sin s.'],['A fish [can’t] ride a bike.','don’t|isn’t','Un pez no puede andar en bici.','No poder es "can’t".'],['[Can] you help me?','Do|Are','¿Me puedes ayudar?','Para pedir ayuda: Can you…?']],
+    ear: ['can','can’t','sí puede','no puede','"Can’t" se oye más fuerte y se corta de golpe.'] },
+  { t: 'Cuando no entiendo', goal: 'salvarte cuando te hablen muy rápido',
+    w: [['understand','an-der-STAND','entender','🧠'],['repeat','ri-PIIT','repetir','🔁'],['slowly','SLOU-li','despacio','🐢'],['again','a-GUEN','otra vez','↩️'],['word','uerd','palabra','🔤'],['mean','miin','significar','📖'],['say','sei','decir','💬']],
+    tip: { h: 'Cinco frases que te salvan', p: ['Hasta la gente que habla muy bien inglés las usa. Pedir que repitan no es hablar mal: es platicar bien.', 'Apréndetelas como si fueran la letra de una canción.'], cmp: [['No entiendo.','I don’t understand.'],['¿Puedes repetir?','Can you repeat that?'],['Más despacio, por favor.','Slowly, please.'],['¿Qué significa?','What does it mean?'],['¿Cómo se dice…?','How do you say…?']] },
+    s: [['Sorry, I don’t understand.','Perdón, no entiendo.'],['Can you repeat that, please?','¿Puedes repetir eso, por favor?'],['Can you speak slowly?','¿Puedes hablar despacio?'],['What does this word mean?','¿Qué significa esta palabra?'],['How do you say gato in English?','¿Cómo se dice gato en inglés?']],
+    g: [['I [don’t] understand.','not|no','No entiendo.','Con el verbo "understand" el no es "don’t".'],['Can you [repeat] that, please?','repeats|mean','¿Puedes repetir eso, por favor?','"Repeat" es repetir.'],['What does it [mean]?','means|say','¿Qué significa?','"Does" ya trae la s: mean va sola.']],
+    ear: ['word','world','palabra','mundo','En "world" se alcanza a oír una l antes de la d.'], beat: ['un-der-stand',2,'entender'] },
+  { t: 'En la tienda', goal: 'comprar algo y pedirlo con educación',
+    w: [['how much','jau MACH','cuánto cuesta','💲'],['money','MA-ni','dinero','💰'],['dollar','DA-ler','dólar','💵'],['cheap','chiip','barato','🪙'],['expensive','eks-PEN-siv','caro','💎'],['ticket','TI-ket','boleto','🎟️'],['juice','yuus','jugo','🧃'],['I would like','ai ud LAIK','quisiera','🙋‍♀️'],['here you are','JIIR iu ar','aquí tienes','🤲']],
+    tip: { h: 'Quisiera, no quiero', p: ['"I want a juice" se entiende, pero suena a orden. "I would like a juice, please" es como decir "quisiera".', 'Toca los números grandes para oírlos. Los que acaban en "ty" son de diez en diez.'], cmp: [['Quiero un jugo.','I want a juice.'],['Quisiera un jugo, por favor.','I would like a juice, please.']],
+      board: [['10','ten','ten'],['20','TUEN-ti','twenty'],['30','THER-ti','thirty'],['40','FOR-ti','forty'],['50','FIF-ti','fifty'],['60','SIKS-ti','sixty'],['70','SE-ven-ti','seventy'],['80','EI-ti','eighty'],['90','NAIN-ti','ninety'],['100','uan JAN-dred','one hundred']] },
+    s: [['How much is it?','¿Cuánto cuesta?'],['It is five dollars.','Son cinco dólares.'],['I would like a juice, please.','Quisiera un jugo, por favor.'],['Can I have two tickets?','¿Me da dos boletos?'],['It is too expensive.','Es demasiado caro.']],
+    g: [['How [much] is it?','many|old','¿Cuánto cuesta?','Para el precio: how much.'],['I would [like] a ticket, please.','likes|liking','Quisiera un boleto, por favor.','Siempre es "I would like".'],['Ten dollars? It is [cheap]!','expensive|money','¿Diez dólares? ¡Es barato!','"Cheap" es barato.']],
+    ear: ['thirteen','thirty','trece','treinta','En "thirteen" la fuerza va al final. En "thirty" va al principio.'], beat: ['ex-pen-sive',1,'caro'] }],
+  story: { t: 'Nico compra boletos', lines: [['Nico wants to go to a concert.','Nico quiere ir a un concierto.'],['When is it? It is on Saturday.','¿Cuándo es? Es el sábado.'],['How much is a ticket? Ten dollars.','¿Cuánto cuesta un boleto? Diez dólares.'],['Nico doesn’t understand. Can you repeat that, please?','Nico no entiende. ¿Puede repetir, por favor?'],['Ten dollars.','Diez dólares.'],['Nico would like two tickets, because his friend can’t go alone.','Nico quisiera dos boletos, porque su amiga no puede ir sola.']],
+    q: [['¿Qué día es el concierto?','El sábado','El viernes','El domingo'],['¿Cuánto cuesta un boleto?','Diez dólares','Dos dólares','Veinte dólares'],['¿Qué hace Nico cuando no entiende?','Pide que le repitan','Se va','Se enoja']] },
+  chat: [['Welcome to the store! Can I help you?','¡Bienvenida a la tienda! ¿Te ayudo?',[['Yes, I would like a ticket, please.','Sí, quisiera un boleto, por favor.'],['Yes, I can swim.','Sí, sé nadar.','Nico es el vendedor: dile qué quieres comprar.']]],
+    ['Doyouwantarockticketorapopticket?','(lo dijo rapidísimo)',[['Sorry, can you speak slowly?','Perdón, ¿puedes hablar despacio?'],['Bye.','Adiós.','No te rindas. Pídele que hable despacio.']],{say:'Do you want a rock ticket or a pop ticket?',rate:1.9}],
+    ['Do you want a rock ticket or a pop ticket?','¿Quieres un boleto de rock o de pop?',[['A pop ticket, please. How much is it?','Uno de pop, por favor. ¿Cuánto cuesta?'],['It is Monday.','Es lunes.','Te preguntó qué boleto quieres.']]],
+    ['It is twelve dollars.','Son doce dólares.',[['Here you are. Thank you!','Aquí tienes. ¡Gracias!'],['Why not?','¿Por qué no?','Ya te dijo el precio: ahora le pagas.']]]] },
+
+{ t: 'Ahora mismo', d: 'Contar lo que está pasando, qué ropa llevas y cómo te sientes.', L: [
+  { t: 'Estoy bailando', goal: 'decir qué está pasando en este momento',
+    w: [['now','nau','ahora','⏱️'],['eating','II-ting','comiendo','🍽️'],['drinking','DRIN-king','bebiendo','🥤'],['playing','PLEI-ing','jugando, tocando','🎮'],['sleeping','SLII-ping','durmiendo','😴'],['dancing','DAN-sing','bailando','💃'],['writing','RAI-ting','escribiendo','✍️'],['talking','TO-king','platicando','💬']],
+    tip: { h: '-ando y -iendo se dicen -ing', p: ['Es igualito al español: estoy + bailando = I am + dancing.', 'No olvides la primera parte. "I dancing" suena a "yo bailando".'], cmp: [['Estoy bailando.','I am dancing.'],['Ella está comiendo.','She is eating.'],['Bailo todos los días.','I dance every day.']] },
+    s: [['I am eating an apple.','Estoy comiendo una manzana.'],['She is dancing now.','Ella está bailando ahora.'],['They are playing.','Ellos están jugando.'],['The cat is sleeping.','El gato está durmiendo.'],['We are talking.','Estamos platicando.']],
+    g: [['She [is dancing] now.','dancing|is dance','Ella está bailando ahora.','Se necesitan las dos partes: is + dancing.'],['I am [writing] my name.','write|writes','Estoy escribiendo mi nombre.','Después de "am" va -ing.'],['The dogs [are] sleeping.','is|do','Los perros están durmiendo.','Son varios: are.']],
+    ear: ['drinking','dancing','bebiendo','bailando','Fíjate en el principio: "dri" o "dan".'], beat: ['danc-ing',0,'bailando'] },
+  { t: '¿Qué estás haciendo?', goal: 'preguntar qué está haciendo alguien',
+    w: [['doing','DUU-ing','haciendo','🛠️'],['drawing','DRO-ing','dibujando','✏️'],['looking for','LU-king for','buscando','🔍'],['waiting for','UEI-ting for','esperando','🚏'],['working','UER-king','trabajando','💼'],['laughing','LA-fing','riéndose','😂'],['bus','bas','camión, autobús','🚌']],
+    tip: { h: 'Voltea otra vez', p: ['Mismo truco del piso 2: para preguntar, "are" o "is" pasa al frente.', '"What are you doing?" es la pregunta más útil para empezar una plática.'], cmp: [['Estás dibujando.','You are drawing.'],['¿Estás dibujando?','Are you drawing?'],['¿Qué estás haciendo?','What are you doing?']] },
+    s: [['What are you doing?','¿Qué estás haciendo?'],['I am drawing a cat.','Estoy dibujando un gato.'],['Is he working?','¿Él está trabajando?'],['She is looking for her phone.','Ella está buscando su teléfono.'],['They are waiting for the bus.','Están esperando el camión.']],
+    g: [['What [are] you doing?','is|do','¿Qué estás haciendo?','Con "you": are.'],['He is [not] working.','no|don’t','Él no está trabajando.','Con am, is, are el no es "not".'],['She is looking [for] her cat.','at|on','Ella está buscando a su gato.','Buscar es "look for", siempre juntas.']],
+    ear: ['working','walking','trabajando','caminando','"Working" suena "UER". "Walking" suena "UO".'], beat: ['wait-ing',0,'esperando'] },
+  { t: 'Ropa y clima', goal: 'decir qué llevas puesto y cómo está el clima',
+    w: [['shirt','shert','camisa, playera','👕'],['shoes','shuuz','zapatos','👟'],['jacket','YA-ket','chamarra','🧥'],['hat','jat','sombrero, gorro','👒'],['dress','dres','vestido','👗'],['wearing','UE-ring','llevando puesto','🪞'],['raining','REI-ning','lloviendo','🌧️'],['sunny','SA-ni','soleado','☀️'],['cold','could','frío','🥶'],['hot','jaat','calor, caliente','🥵']],
+    tip: { h: 'El clima es it', p: ['En español "hace frío" o "llueve": nadie lo hace. En inglés siempre hay alguien, así que se usa "it".', 'Para la ropa que traes puesta: "I am wearing…"'], cmp: [['Hace frío.','It is cold.'],['Está lloviendo.','It is raining.'],['Traigo una chamarra.','I am wearing a jacket.']] },
+    s: [['I am wearing a red jacket.','Traigo puesta una chamarra roja.'],['It is cold today.','Hoy hace frío.'],['It is raining.','Está lloviendo.'],['Are you wearing new shoes?','¿Traes zapatos nuevos?'],['It is hot and sunny.','Hace calor y está soleado.']],
+    g: [['[It] is raining.','He|There','Está lloviendo.','El clima siempre es "it".'],['She is [wearing] a dress.','wears|wear','Ella trae puesto un vestido.','is + wearing.'],['I have a jacket because it is [cold].','hot|sunny','Traigo chamarra porque hace frío.','"Cold" es frío.']],
+    ear: ['hat','hot','sombrero','calor','En "hat" abres la boca sonriendo. En "hot" la abres redonda, como en el doctor.'], beat: ['jac-ket',0,'chamarra'] },
+  { t: 'Cómo me siento', goal: 'decir cómo te sientes y por qué',
+    w: [['feel','fiil','sentirse','💗'],['angry','AN-gri','enojado, enojada','😠'],['scared','skerd','asustado, asustada','😱'],['bored','bord','aburrido, aburrida','🥱'],['excited','ek-SAI-ted','emocionado, emocionada','🤩'],['nervous','NER-ves','nervioso, nerviosa','😬'],['proud','praud','orgulloso, orgullosa','🥹'],['so','sou','así que','👉']],
+    tip: { h: 'because y so', p: ['"Because" da la razón. "So" da el resultado. Son la misma idea contada al revés.', 'Con estas dos palabras tus frases ya suenan a plática de verdad.'], cmp: [['Dibujo porque estoy aburrida.','I draw because I am bored.'],['Estoy aburrida, así que dibujo.','I am bored, so I draw.']] },
+    s: [['I feel nervous.','Me siento nerviosa.'],['Why are you angry?','¿Por qué estás enojado?'],['I am bored, so I am drawing.','Estoy aburrida, así que estoy dibujando.'],['She is excited because it is her birthday.','Está emocionada porque es su cumpleaños.'],['I am proud of you.','Estoy orgullosa de ti.']],
+    g: [['I am scared [because] it is dark.','so|but','Tengo miedo porque está oscuro.','Viene la razón: because.'],['It is raining, [so] we are at home.','because|but','Está lloviendo, así que estamos en casa.','Viene el resultado: so.'],['I am [proud] of my sister.','bored|angry','Estoy orgullosa de mi hermana.','"Proud of" es orgullosa de.']],
+    ear: ['angry','hungry','enojada','con hambre','"Hungry" empieza con el airecito de la h.'], beat: ['ex-ci-ted',1,'emocionada'] }],
+  story: { t: 'Leo antes del concierto', lines: [['It is seven o’clock and it is raining.','Son las siete y está lloviendo.'],['Leo is wearing a yellow jacket.','Leo trae una chamarra amarilla.'],['He is not eating. He feels nervous.','No está comiendo. Se siente nervioso.'],['Ruby is laughing and dancing.','Ruby se está riendo y bailando.'],['She says: You can do it!','Ella le dice: ¡Tú puedes!'],['Now Leo is playing the trumpet, and he is happy.','Ahora Leo está tocando la trompeta y está feliz.']],
+    q: [['¿Cómo está el clima?','Está lloviendo','Hace calor','Está soleado'],['¿Cómo se siente Leo al principio?','Nervioso','Enojado','Aburrido'],['¿Qué trae puesto?','Una chamarra amarilla','Un sombrero','Zapatos rojos']] },
+  chat: [['Hey! It is Leo. What are you doing?','¡Ey! Soy Leo. ¿Qué estás haciendo?',[['I am listening to music.','Estoy escuchando música.'],['I listen music now am.','(está revuelto)','El orden es: I am + listening.']]],
+    ['Cool! Is it raining there?','¡Qué padre! ¿Está lloviendo allá?',[['No, it is sunny and hot.','No, está soleado y hace calor.'],['No, he is hot.','No, él tiene calor.','El clima siempre es "it".']]],
+    ['Lucky you. I am wearing two jackets! How do you feel today?','Qué suerte. ¡Yo traigo dos chamarras! ¿Cómo te sientes hoy?',[['I feel excited.','Me siento emocionada.'],['I am wearing shoes.','Traigo zapatos.','Leo pregunta cómo te sientes.']]],
+    ['Why?','¿Por qué?',[['Because I am learning English!','¡Porque estoy aprendiendo inglés!'],['So I am learning English.','Así que estoy aprendiendo inglés.','Para dar la razón: because.']]]] },
+
+{ t: 'Ayer', d: 'Contar cosas que ya pasaron.', L: [
+  { t: 'Estuve, estuvimos', goal: 'decir dónde estabas y cómo estuvo algo',
+    w: [['yesterday','IES-ter-dei','ayer','⏪'],['was','uaz','era, estaba (uno)','🕰️'],['were','uer','eran, estaban (varios o tú)','👥'],['last night','last NAIT','anoche','🌃'],['at home','at JOUM','en casa','🏡'],['party','PAR-ti','fiesta','🥳'],['late','leit','tarde','⏳'],['fun','fan','divertido, divertida','🎈']],
+    tip: { h: 'El pasado de ser y estar', p: ['Solo hay dos formas: "was" para uno, "were" para varios. Y con "you" siempre "were".', 'Para preguntar se voltea, igual que siempre: "Were you at home?"'], cmp: [['Estoy en casa.','I am at home.'],['Estaba en casa.','I was at home.'],['Están cansados. Estaban cansados.','They are tired. They were tired.']] },
+    s: [['I was at home yesterday.','Ayer estuve en casa.'],['The party was fun.','La fiesta estuvo divertida.'],['They were tired.','Ellos estaban cansados.'],['Were you at school?','¿Estabas en la escuela?'],['She was not late.','Ella no llegó tarde.']],
+    g: [['I [was] at home last night.','were|am','Anoche estaba en casa.','I, he, she, it: was.'],['We [were] happy.','was|are','Estábamos felices.','we, you, they: were.'],['[Were] you at the party?','Was|Are','¿Estabas en la fiesta?','Con "you": were.']],
+    ear: ['was','were','era, estaba','eran, estaban','"Was" termina zumbando: zzz.'], beat: ['yes-ter-day',0,'ayer'] },
+  { t: 'Verbos con -ed', goal: 'contar lo que hiciste ayer',
+    w: [['played','pleid','jugué, jugó','🎮'],['danced','danst','bailé, bailó','💃'],['watched','uacht','vi (una peli o serie)','📺'],['cooked','kukt','cociné, cocinó','🍳'],['walked','uokt','caminé, caminó','🚶‍♀️'],['wanted','UAN-ted','quise, quería','🌠'],['visited','VI-zi-ted','visité, visitó','🏘️'],['movie','MUU-vi','película','🎬']],
+    tip: { h: 'La -ed casi no se oye', p: ['Para el pasado agregas -ed, y es igual para todas las personas. Nada de s.', 'Cuidado al decirlo: no es "wat-ched" en dos golpes, es "uacht" en uno. Solo suena una sílaba más si el verbo acaba en t o d: want, wan-ted.'], cmp: [['Bailo. Bailé.','I dance. I danced.'],['Ella cocina. Ella cocinó.','She cooks. She cooked.']] },
+    s: [['I watched a movie last night.','Anoche vi una película.'],['We danced at the party.','Bailamos en la fiesta.'],['She visited her grandmother.','Ella visitó a su abuela.'],['He cooked chicken.','Él cocinó pollo.'],['I wanted a new phone.','Quería un teléfono nuevo.']],
+    g: [['Yesterday I [played] video games.','play|plays','Ayer jugué videojuegos.','"Yesterday" avisa que ya pasó: -ed.'],['She [cooked] last night.','cooks|cook','Ella cocinó anoche.','Ya pasó: cooked.'],['We [walked] to school yesterday.','walk|walking','Ayer caminamos a la escuela.','Ya pasó: walked.']],
+    ear: ['walk','walked','camino','caminé','Escucha si al final hay un golpecito de t.'], beat: ['vi-si-ted',0,'visité'] },
+  { t: 'Los verbos rebeldes', goal: 'usar los pasados que no llevan -ed',
+    w: [['went','uent','fui, fue','🛣️'],['saw','so','vi, vio','👁️'],['ate','eit','comí, comió','🌮'],['had','jad','tuve, tuvo','🎒'],['made','meid','hice, hizo','🧁'],['bought','bot','compré, compró','🛍️'],['said','sed','dije, dijo','💬'],['beach','biich','playa','🏖️'],['cake','keik','pastel','🍰']],
+    tip: { h: 'No siguen la regla', p: ['Los verbos más usados son rebeldes: cambian todo en lugar de llevar -ed. Se aprenden de memoria, como la letra de una canción.', 'La buena noticia: son iguales para todas las personas.'], cmp: [['ir: fui','go: went'],['ver: vi','see: saw'],['comer: comí','eat: ate'],['tener: tuve','have: had'],['hacer: hice','make: made'],['comprar: compré','buy: bought']] },
+    s: [['I went to the beach.','Fui a la playa.'],['We saw a jaguar.','Vimos un jaguar.'],['She ate two tacos.','Ella se comió dos tacos.'],['He made a cake.','Él hizo un pastel.'],['I bought a ticket.','Compré un boleto.']],
+    g: [['Yesterday I [went] to school.','go|goed','Ayer fui a la escuela.','"Goed" no existe: es went.'],['She [saw] a bird.','see|seed','Ella vio un pájaro.','El pasado de "see" es saw.'],['We [ate] ice cream.','eat|eated','Comimos helado.','El pasado de "eat" es ate.']],
+    ear: ['beach','peach','playa','durazno','Pon la mano frente a la boca: con la p sale más aire.'] },
+  { t: '¿Qué hiciste?', goal: 'preguntar por el pasado y decir que no',
+    w: [['did','did','palabra para preguntar en pasado','🔑'],['didn’t','DI-dent','no (en pasado)','🚫'],['weekend','UIIK-end','fin de semana','🗓️'],['first','ferst','primero','🥇'],['then','then','luego, entonces','➡️'],['after that','AF-ter that','después de eso','⏭️'],['story','STO-ri','historia, cuento','📖']],
+    tip: { h: 'did se lleva el pasado', p: ['"Did" es la llave de preguntar en pasado. Como ella ya trae el pasado, el verbo regresa a su forma normal.', 'Pasa lo mismo con "didn’t".'], cmp: [['Fuiste.','You went.'],['¿Fuiste?','Did you go?'],['No fui.','I didn’t go.']] },
+    s: [['What did you do yesterday?','¿Qué hiciste ayer?'],['Did you see the concert?','¿Viste el concierto?'],['Yes, I did.','Sí.'],['I didn’t go to school.','No fui a la escuela.'],['First I ate, then I danced.','Primero comí, luego bailé.']],
+    g: [['Did you [go] to the party?','went|goes','¿Fuiste a la fiesta?','"Did" ya trae el pasado: go regresa a lo normal.'],['I [didn’t] eat the cake.','don’t|wasn’t','No me comí el pastel.','En pasado: didn’t.'],['What [did] you do?','do|were','¿Qué hiciste?','La llave del pasado es did.']],
+    ear: ['then','ten','luego','diez','En "then" sale la lengua entre los dientes.'], beat: ['week-end',0,'fin de semana'] }],
+  story: { t: 'El fin de semana de Ruby', lines: [['Last weekend Ruby went to the beach.','El fin de semana pasado Ruby fue a la playa.'],['First she walked next to the water.','Primero caminó junto al agua.'],['Then she saw a small white dog.','Luego vio un perrito blanco.'],['The dog was hungry, so Ruby bought a taco.','El perro tenía hambre, así que Ruby compró un taco.'],['The dog ate the taco very fast!','¡El perro se comió el taco rapidísimo!'],['After that, they were friends.','Después de eso, fueron amigos.']],
+    q: [['¿A dónde fue Ruby?','A la playa','A la escuela','A una fiesta'],['¿Qué compró?','Un taco','Un pastel','Un boleto'],['¿Quién tenía hambre?','El perro','Ruby','El gato']] },
+  chat: [['Hi, I am Ruby. What did you do yesterday?','Hola, soy Ruby. ¿Qué hiciste ayer?',[['I watched a movie with my family.','Vi una película con mi familia.'],['I watch a movie tomorrow.','Veo una película mañana.','Ruby pregunta por ayer, así que va en pasado.']]],
+    ['Was it fun?','¿Estuvo divertida?',[['Yes, it was very fun!','¡Sí, estuvo muy divertida!'],['Yes, they were movie.','(está revuelto)','La película es una cosa: it was.']]],
+    ['Did you eat popcorn?','¿Comiste palomitas?',[['No, I didn’t. I ate ice cream.','No. Comí helado.'],['No, I didn’t ate.','(casi)','Después de "didn’t" el verbo va normal: didn’t eat.']]],
+    ['Great! I went to the beach and found a friend.','¡Genial! Yo fui a la playa y encontré un amigo.',[['Really? Tell me the story!','¿De verdad? ¡Cuéntame la historia!'],['I am ten o’clock.','Soy las diez en punto.','¡Ruby quiere contarte algo! Muéstrale interés.']]]] },
+
+{ t: 'Lo que viene', d: 'Hablar de tus planes, comparar, opinar y presentarte tú sola.', L: [
+  { t: 'Voy a…', goal: 'contar tus planes',
+    w: [['tomorrow','tu-MA-rou','mañana (el día que sigue)','⏩'],['going to','GOU-ing tu','ir a (hacer algo)','🧭'],['next week','nekst UIIK','la próxima semana','📅'],['travel','TRA-vel','viajar','✈️'],['learn','lern','aprender','🧠'],['win','uin','ganar','🏆'],['song','song','canción','🎵'],['come','kam','venir','🫴']],
+    tip: { h: 'Voy a = I am going to', p: ['Funciona igual que en español: voy a + cantar = I am going to + sing.', 'Al hablar rápido oirás "gonna" (GA-na). Es "going to" encogido. Entiéndelo, y al escribir usa la forma completa.'], cmp: [['Voy a cantar.','I am going to sing.'],['Vamos a ganar.','We are going to win.'],['¿Vas a venir?','Are you going to come?']] },
+    s: [['I am going to sing tomorrow.','Mañana voy a cantar.'],['We are going to win!','¡Vamos a ganar!'],['She is going to learn a new song.','Ella va a aprender una canción nueva.'],['Are you going to come?','¿Vas a venir?'],['It is going to rain.','Va a llover.']],
+    g: [['I [am going to] travel.','going to|go to','Voy a viajar.','Se necesitan las tres partes: am + going + to.'],['They are going to [dance].','dancing|danced','Ellos van a bailar.','Después de "going to" el verbo va normal.'],['[Are] you going to come?','Do|Is','¿Vas a venir?','Con "you": are.']],
+    ear: ['song','sun','canción','sol','"Song" termina en la nariz: nggg.'], beat: ['to-mor-row',1,'mañana'] },
+  { t: 'Más grande, el mejor', goal: 'comparar cosas y personas',
+    w: [['bigger','BI-guer','más grande','🐘'],['smaller','SMO-ler','más pequeño','🐁'],['faster','FAS-ter','más rápido','🐆'],['better','BE-ter','mejor','📈'],['worse','uers','peor','📉'],['the best','tha BEST','el mejor, la mejor','🥇'],['than','than','que (al comparar)','⚖️'],['more beautiful','mor BIUU-ti-fol','más bonito, más bonita','🌺']],
+    tip: { h: 'Agrega -er o pon more', p: ['Palabra corta: agrega -er (small, smaller). Palabra larga: pon "more" antes (more beautiful). Nunca las dos juntas.', 'Hay dos rebeldes: "good" cambia a "better" y "the best"; "bad" cambia a "worse" y "the worst".'], cmp: [['más rápido que','faster than'],['más bonito que','more beautiful than'],['la mejor del barrio','the best in the neighborhood']] },
+    s: [['Leo is faster than Ruby.','Leo es más rápido que Ruby.'],['My dog is bigger than your cat.','Mi perro es más grande que tu gato.'],['This song is better.','Esta canción es mejor.'],['The blue dress is more beautiful.','El vestido azul es más bonito.'],['You are the best!','¡Eres la mejor!']],
+    g: [['An elephant is [bigger] than a cat.','more big|big','Un elefante es más grande que un gato.','Palabra corta: -er.'],['I am faster [than] my brother.','that|then','Soy más rápida que mi hermano.','Para comparar: than.'],['This is the [best] song.','better|good','Esta es la mejor canción.','La número uno: the best.']],
+    ear: ['better','butter','mejor','mantequilla','"Better" lleva e. "Butter" lleva una a cortita.'], beat: ['beau-ti-ful',0,'bonito'] },
+  { t: 'Yo opino', goal: 'dar tu opinión y pedir la de otros',
+    w: [['think','think','pensar, creer','💭'],['agree','a-GRII','estar de acuerdo','🤝'],['maybe','MEI-bi','tal vez','🤷‍♀️'],['easy','II-zi','fácil','🍰'],['difficult','DI-fi-kolt','difícil','🧗‍♀️'],['important','im-POR-tant','importante','❗'],['favorite','FEI-vrit','favorito, favorita','⭐'],['idea','ai-DII-a','idea','💡']],
+    tip: { h: 'I agree, sin am', p: ['"Estoy de acuerdo" se dice "I agree". No lleva "am", porque "agree" ya es un verbo.', 'Para opinar sin pelear, empieza con "I think…" (yo creo que…).'], cmp: [['Estoy de acuerdo.','I agree.'],['No estoy de acuerdo.','I don’t agree.'],['¿Tú qué opinas?','What do you think?']] },
+    s: [['I think English is easy.','Creo que el inglés es fácil.'],['What do you think?','¿Tú qué opinas?'],['I agree with you.','Estoy de acuerdo contigo.'],['My favorite color is purple.','Mi color favorito es el morado.'],['That is a great idea!','¡Es una gran idea!']],
+    g: [['I [agree] with you.','am agree|agrees','Estoy de acuerdo contigo.','Sin "am": I agree.'],['What [do] you think?','are|does','¿Tú qué opinas?','Con "you": do.'],['I think it is not easy. It is [difficult].','favorite|maybe','Creo que no es fácil. Es difícil.','"Difficult" es difícil.']],
+    ear: ['think','sink','pensar','lavabo','En "think" sale la lengua entre los dientes. En "sink" no.'], beat: ['im-por-tant',1,'importante'] },
+  { t: 'Esta soy yo', goal: 'presentarte tú sola en inglés durante un minuto',
+    w: [['introduce myself','in-tro-DUUS mai-SELF','presentarme','🎙️'],['from','from','de (un lugar)','📍'],['city','SI-ti','ciudad','🌆'],['hobby','JA-bi','pasatiempo','🎨'],['dream','driim','sueño','🌟'],['also','OL-sou','también','➕'],['listening','LI-se-ning','escuchando, escuchar','👂']],
+    tip: { h: 'La receta para presentarte', p: ['Un buen orden: saludo, nombre, edad, de dónde eres, qué te gusta, tu sueño y gracias.', 'Al final de esta lección vas a armar tu propia presentación con tus datos y vas a decirla completa.'], cmp: [['Déjame presentarme.','Let me introduce myself.'],['Soy de México.','I am from Mexico.'],['Gracias por escucharme.','Thank you for listening.']] },
+    s: [['Let me introduce myself.','Déjame presentarme.'],['I am from Mexico.','Soy de México.'],['My hobby is drawing, and I also dance.','Mi pasatiempo es dibujar, y también bailo.'],['My dream is to travel.','Mi sueño es viajar.'],['Thank you for listening!','¡Gracias por escucharme!']],
+    g: [['I am [from] Mexico.','of|in','Soy de México.','El lugar de donde eres: from.'],['I draw and I [also] sing.','but|from','Dibujo y también canto.','"Also" es también.'],['My [dream] is to win.','city|hobby','Mi sueño es ganar.','"Dream" es sueño.']],
+    beat: ['ho-bby',0,'pasatiempo'], speech: true }],
+  story: { t: 'La gran noche', lines: [['Tomorrow the band is going to play on the roof.','Mañana la banda va a tocar en la azotea.'],['Luna is nervous. She thinks the song is difficult.','Luna está nerviosa. Cree que la canción es difícil.'],['Lola says: You are the best singer in the neighborhood!','Lola le dice: ¡Eres la mejor cantante del barrio!'],['Max agrees. Luna is better than the radio!','Max está de acuerdo. ¡Luna es mejor que el radio!'],['Luna is going to sing, and she is going to be great.','Luna va a cantar, y le va a salir genial.'],['And you? You are going to introduce the band!','¿Y tú? ¡Tú vas a presentar a la banda!']],
+    q: [['¿Cuándo toca la banda?','Mañana','Hoy','La próxima semana'],['¿Qué piensa Luna de la canción?','Que es difícil','Que es fácil','Que es aburrida'],['¿Quién va a presentar a la banda?','Tú','Lola','Max']] },
+  chat: [['Hello, everybody! We have a special guest. Please introduce yourself!','¡Hola a todos! Tenemos una invitada especial. ¡Preséntate, por favor!',[['Hi! My name is {name} and I am from Mexico.','¡Hola! Me llamo {name} y soy de México.'],['Hi! It is raining.','¡Hola! Está lloviendo.','Luna te pidió que te presentes.']]],
+    ['Did you study a lot of English?','¿Estudiaste mucho inglés?',[['Yes, I did. It was difficult, but fun.','Sí. Fue difícil, pero divertido.'],['Yes, I do go.','(está revuelto)','Pregunta con "did": contesta "Yes, I did".']]],
+    ['What are you going to do now?','¿Qué vas a hacer ahora?',[['I am going to speak with more people.','Voy a hablar con más gente.'],['I went yesterday.','Fui ayer.','Pregunta por el futuro: I am going to…']]],
+    ['Who is the best in the neighborhood?','¿Quién es la mejor del barrio?',[['I think it is me!','¡Creo que soy yo!'],['We are the best band!','¡Somos la mejor banda!']]]] }
+];
+/* Palabras sueltas para poder tocar cualquier palabra y ver qué significa. */
+const EXTRA = {
+  is:['iz','es, está'], are:['ar','eres, son, están'], am:['am','soy, estoy'], i:['ai','yo'], "i'm":['aim','yo soy, yo estoy'], you:['iu','tú, usted, ustedes'], a:['a','un, una'], the:['tha','el, la, los, las'], and:['and','y'], good:['gud','bueno'], morning:['MOR-ning','mañana (del día)'], night:['nait','noche'], thank:['thenk','agradecer'], nice:['nais','agradable'], meet:['miit','conocer a alguien'], to:['tu','a, para'],
+  old:['ould','viejo; se usa para la edad'], go:['gou','ir, ¡ya!'], starts:['starts','empieza'], with:['uith','con'], this:['this','esto, este, esta'], that:['that','eso, ese, esa'], family:['FA-mi-li','familia'], band:['band','banda'], guitar:['gui-TAR','guitarra'], guitars:['gui-TARZ','guitarras'], drum:['dram','tambor'], drums:['dramz','tambores'], friends:['frendz','amigos, amigas'], have:['jav','tener'], has:['jaz','tiene'], very:['VE-ri','muy'], "don't":['dount','no (con verbos)'], "doesn't":['DA-sent','no (con él, ella)'], "what's":['uats','qué es, cuál es'],
+  knock:['nak','toc (la k no suena)'], always:['OL-ueiz','siempre'], cookies:['KU-kiz','galletas'], brown:['braun','café (color)'], video:['VI-di-ou','video'], games:['geimz','juegos'], animals:['A-ni-mols','animales'], bread:['bred','pan'], apples:['A-polz','manzanas'], here:['jiir','aquí'], at:['at','en, a (hora)'], breakfast:['BREK-fast','desayuno'], homework:['JOUM-uerk','tarea'], bed:['bed','cama'], my:['mai','mi'], up:['ap','arriba'], wake:['ueik','despertar'], do:['duu','hacer; llave para preguntar'], wakes:['ueiks','despierta'], drinks:['drinks','bebe'], eats:['iits','come'], flowers:['FLAU-ers','flores'], studies:['STA-diz','estudia'], plays:['pleiz','toca, juega'], flute:['fluut','flauta'], loves:['lavz','ama, le encanta'],
+  many:['ME-ni','muchos'], much:['mach','mucho'], girl:['guerl','niña'], me:['mii','mí, me'], ride:['raid','montar, andar en'], bike:['baik','bici'], well:['uel','bien'], dollars:['DA-lers','dólares'], tickets:['TI-kets','boletos'], too:['tuu','demasiado, también'], would:['ud','(cortesía) -ría'], wants:['uants','quiere'], alone:['a-LOUN','solo, sola'], welcome:['UEL-kom','bienvenida'], store:['stor','tienda'], rock:['rak','rock'], pop:['pap','pop'], or:['or','o'], gato:['GA-to','(palabra en español)'],
+  today:['tu-DEI','hoy'], new:['nuu','nuevo'], birthday:['BERTH-dei','cumpleaños'], dark:['dark','oscuro'], of:['ov','de'], trumpet:['TRAM-pet','trompeta'], says:['sez','dice'], feels:['fiils','se siente'], cool:['kuul','padre, genial'], there:['ther','allá, ahí'], lucky:['LA-ki','con suerte'], hey:['jei','ey'], listening:['LI-se-ning','escuchando'], learning:['LER-ning','aprendiendo'],
+  last:['last','último, pasado'], home:['joum','casa, hogar'], grandmother:['GRAND-ma-ther','abuela'], tacos:['TA-kous','tacos'], taco:['TA-kou','taco'], jaguar:['YA-guar','jaguar'], see:['sii','ver'], popcorn:['PAP-korn','palomitas'], found:['faund','encontré'], really:['RII-li','de verdad'], tell:['tel','contar, decir'], after:['AF-ter','después'],
+  sing:['sing','cantar'], rain:['rein','llover, lluvia'], great:['greit','genial'], mexico:['MEK-si-kou','México'], let:['let','dejar'], for:['for','para, por'], roof:['ruuf','azotea'], singer:['SIN-guer','cantante'], neighborhood:['NEI-bor-jud','barrio'], radio:['REI-di-ou','radio'], agrees:['a-GRIIZ','está de acuerdo'], be:['bii','ser, estar'], everybody:['EV-ri-ba-di','todos, todas'], special:['SPE-shal','especial'], guest:['guest','invitada'], yourself:['ior-SELF','tú misma'], lot:['lat','montón'], more:['mor','más'], people:['PII-pol','gente'], bad:['bad','malo'], cook:['kuk','cocinar; cocinero'], look:['luk','mirar'], likes:['laiks','le gusta'], color:['KA-ler','color'], pet:['pet','mascota'], can:['kan','poder'], live:['liv','vivir'], drinking:['DRIN-king','bebiendo'], beautiful:['BIUU-ti-fol','bonito, bonita'], introduce:['in-tro-DUUS','presentar'], myself:['mai-SELF','yo misma'], drawing:['DRO-ing','dibujando, dibujar'], tired:['TAI-erd','cansado'], music:['MIU-zik','música'], cream:['kriim','crema'], ice:['ais','hielo'], school:['skuul','escuela'], how:['jau','cómo'], next:['nekst','siguiente'], every:['EV-ri','cada, todos'], day:['dei','día'], week:['uiik','semana'], going:['GOU-ing','yendo; voy a'], looking:['LU-king','mirando'], waiting:['UEI-ting','esperando'], best:['best','mejor (número uno)'], like:['laik','gustar'], saturday:['SA-ter-dei','sábado'], doing:['DUU-ing','haciendo'],
+  ana:['A-na','Ana (nombre)'], an:['an','un, una (antes de vocal)'], listen:['LI-sen','escuchar'], goes:['gouz','va'], doyouwantarockticketorapopticket:['','lo dijo rapidísimo: Do you want a rock ticket or a pop ticket?'], swim:['suim','nadar'], they:['thei','ellos, ellas'], back:['bak','atrás'], small:['smol','pequeño'], jackets:['YA-kets','chamarras'], movie:['MUU-vi','película'], eat:['iit','comer']
+};
+
+/* ---------- estado ---------- */
+const CLAVE = 'barrio-band-v1';
+const NUEVO = () => ({ v: 1, name: '', done: {}, box: {}, days: [], paint: {}, set: { slow: false, all: false }, run: null, me: {}, voz: false });
+let S = NUEVO(), guardaOk = true;
+try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (g && g.v === 1) S = { ...NUEVO(), ...g, set: { ...NUEVO().set, ...g.set } }; } catch (e) { guardaOk = false; }
+const save = () => { try { localStorage.setItem(CLAVE, JSON.stringify(S)); } catch (e) { guardaOk = false; } };
+const hoy = (d = 0) => { const x = new Date(); x.setDate(x.getDate() + d); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
+
+/* ---------- índices ---------- */
+const APOS = s => s.replace(/’/g, "'");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const PAL = {}, FRA = {}, DIC = {};
+Object.entries(EXTRA).forEach(([k, v]) => DIC[k] = v);
+PISOS.forEach((p, i) => p.L.forEach((l, j) => {
+  const id = `${i + 1}-${j + 1}`;
+  l.w.forEach(w => { if (!PAL[w[0]]) PAL[w[0]] = { w, id }; DIC[APOS(w[0]).toLowerCase()] = [w[1], w[2]]; });
+  l.s.forEach(s => { if (!FRA[s[0]]) FRA[s[0]] = { s, id }; });
+}));
+const SEQ = PISOS.flatMap((p, i) => [...p.L.map((_, j) => `${i + 1}-${j + 1}`), `${i + 1}-s`]);
+const piso = id => +id.split('-')[0] - 1;
+const lec = id => PISOS[piso(id)].L[+id.split('-')[1] - 1];
+const titulo = id => id.endsWith('-s') ? `Concierto con ${BANDA[piso(id)].n}` : lec(id).t;
+const abierta = id => S.set.all || S.done[id] || SEQ.indexOf(id) === 0 || S.done[SEQ[SEQ.indexOf(id) - 1]];
+const sigue = () => SEQ.find(id => !S.done[id]);
+const enBanda = i => !!S.done[`${i + 1}-s`];
+const nombre = () => S.name || 'Amiga';
+const conNombre = s => s.replace(/\{name\}/g, nombre());
+const colores = i => S.paint[BANDA[i].id] || BANDA[i].parts.map(p => p[2]);
+const dibujo = i => animal(i, colores(i));
+const mezcla = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const azar = a => a[Math.floor(Math.random() * a.length)];
+
+/* ---------- voz que habla ---------- */
+const Voz = (() => {
+  const syn = window.speechSynthesis; let en, es, viva;
+  const RARAS = /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley/i;
+  const BUENAS = [/natural/i, /premium/i, /enhanced|mejorada/i, /^ava|^zoe|^allison/i, /samantha/i, /google us/i, /aria|jenny/i, /nicky|susan|joelle/i];
+  const elige = () => {
+    if (!syn) return; const v = syn.getVoices();
+    const puntos = x => { const k = BUENAS.findIndex(r => r.test(x.name)); return (k < 0 ? 0 : 20 - k) + (/en[-_]US/i.test(x.lang) ? 40 : 0) - (RARAS.test(x.name) ? 100 : 0); };
+    en = v.filter(x => /^en/i.test(x.lang)).sort((a, b) => puntos(b) - puntos(a))[0];
+    es = v.filter(x => /^es[-_](MX|US|419)/i.test(x.lang) && !RARAS.test(x.name))[0] || v.find(x => /^es/i.test(x.lang));
+  };
+  if (syn) { elige(); syn.onvoiceschanged = elige; }
+  const di = (txt, { slow, rate, pitch = 1, lang = 'en-US' } = {}) => new Promise(ok => {
+    if (!syn) { aviso('Este navegador no puede hablar. Abre el curso en Safari o en Chrome.'); return ok(false); }
+    syn.cancel(); if (!en) elige();
+    const u = viva = new SpeechSynthesisUtterance(APOS(txt)); const v = lang.startsWith('es') ? es : en;
+    if (v) u.voice = v; u.lang = v ? v.lang : lang; u.pitch = pitch;
+    u.rate = rate || (slow ? .5 : lang.startsWith('es') ? .95 : S.set.slow ? .7 : .88);
+    const t = setTimeout(() => ok(true), 1500 + txt.length * 160); u.onend = u.onerror = () => { clearTimeout(t); ok(true); };
+    setTimeout(() => syn.speak(u), 40);
+  });
+  return { di, calla: () => syn && syn.cancel(), get hay() { return !!syn; } };
+})();
+
+/* ---------- oído: qué entendió el teléfono ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const JUNTAS = { "i'm": 'i am', "you're": 'you are', "he's": 'he is', "she's": 'she is', "it's": 'it is', "we're": 'we are', "they're": 'they are', "what's": 'what is', "where's": 'where is', "who's": 'who is', "that's": 'that is', "there's": 'there is', "let's": 'let us', "i'd": 'i would', "don't": 'do not', "doesn't": 'does not', "didn't": 'did not', "can't": 'can not', cannot: 'can not', "isn't": 'is not', "aren't": 'are not', "wasn't": 'was not', gonna: 'going to', favourite: 'favorite', colour: 'color' };
+const IGUAL = { zero: '0', one: '1', won: '1', two: '2', too: '2', to: '2', three: '3', four: '4', for: '4', five: '5', six: '6', seven: '7', eight: '8', ate: '8', nine: '9', ten: '10', eleven: '11', twelve: '12', high: 'hi', buy: 'bye', by: 'bye', their: 'there', right: 'write', son: 'sun', sea: 'see', red: 'red', no: 'no', know: 'no', where: 'wear', hear: 'here', meat: 'meet', bee: 'be', blew: 'blue', knows: 'nose', ok: 'okay', hour: 'our', gym: 'jim', male: 'mail' };
+const fichas = s => APOS(s).toLowerCase().replace(/\$(\d+)/g, '$1 dollars').replace(/(\d+):00/g, "$1 o'clock").replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean)
+  .flatMap(t => (JUNTAS[t] || t).split(' ')).map(t => IGUAL[t] || t);
+const dist = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); return d[a.length][b.length]; };
+const parecida = (a, b) => a === b || (Math.min(a.length, b.length) >= 5 && dist(a, b) <= 1);
+const compara = (meta, oido, libres = []) => {
+  const suaves = new Set([...BANDA.map(b => b.n), 'Kira', 'Ana', S.name, 'gato', ...libres].flatMap(x => fichas(x || '')));
+  const pal = meta.split(/\s+/).map(x => ({ x, f: fichas(x) })), A = [];
+  pal.forEach((p, i) => p.f.forEach(f => A.push({ f, i, s: suaves.has(f) || (/^[A-Z][,.]$/.test(p.x) && !/^I$/.test(p.x)) })));
+  const mide = B => {
+    const n = A.length, m = B.length, T = Array.from({ length: n + 1 }, () => Array(m + 1).fill(0));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) T[i][j] = parecida(A[i].f, B[j]) ? 1 + T[i + 1][j + 1] : Math.max(T[i + 1][j], T[i][j + 1]);
+    const hit = Array(n).fill(false); let i = 0, j = 0;
+    while (i < n && j < m) { if (parecida(A[i].f, B[j])) { hit[i] = true; i++; j++; } else if (T[i + 1][j] >= T[i][j + 1]) i++; else j++; }
+    const duras = A.filter(a => !a.s), ok = A.filter((a, k) => !a.s && hit[k]).length;
+    return { r: duras.length ? ok / duras.length : 1, vistas: pal.map((p, k) => { const v = A.map((a, z) => ({ ...a, h: hit[z] })).filter(a => a.i === k); return { x: p.x, ok: v.every(a => a.h || a.s) }; }) };
+  };
+  const B = fichas(oido), C = B.flatMap(t => /^\d{2,}$/.test(t) && !A.some(a => a.f === t) ? t.split('') : t);
+  const r1 = mide(B), r2 = mide(C); return r2.r > r1.r ? r2 : r1;
+};
+let oreja = null;
+const escucha = (meta, { parcial, libres } = {}) => new Promise((ok, no) => {
+  Voz.calla(); if (oreja) try { oreja.abort(); } catch (e) { }
+  const r = oreja = new SR(); let mejor = null, listo = false;
+  r.lang = 'en-US'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false;
+  const fin = e => { if (listo) return; listo = true; clearTimeout(t); oreja = null; try { r.stop(); } catch (x) { } mejor && mejor.txt ? ok(mejor) : no(e || 'no-speech'); };
+  const t = setTimeout(() => { try { r.stop(); } catch (e) { } setTimeout(fin, 900); }, 6000 + meta.length * 90);
+  r.onresult = ev => {
+    let acum = ''; for (let i = 0; i < ev.results.length; i++) acum += ev.results[i][0].transcript + ' ';
+    const ops = [acum.trim()]; if (ev.results.length === 1) for (let k = 1; k < ev.results[0].length; k++) ops.push(ev.results[0][k].transcript);
+    ops.forEach(txt => { const c = compara(meta, txt, libres); if (!mejor || c.r >= mejor.r) mejor = { ...c, txt }; });
+    parcial && parcial(acum.trim()); if (ev.results[ev.results.length - 1].isFinal || mejor.r === 1) setTimeout(fin, 250);
+  };
+  r.onerror = e => { if (e.error !== 'aborted') fin(e.error); }; r.onend = () => setTimeout(fin, 200);
+  try { r.start(); } catch (e) { fin('start'); }
+});
+
+/* ---------- piezas de pantalla ---------- */
+const app = document.getElementById('app'); const $ = (q, e = app) => e.querySelector(q), $$ = (q, e = app) => [...e.querySelectorAll(q)];
+const ICO = {
+  oir: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9H3z" fill="currentColor"/><path d="M16 8.500a5 5 0 010 7M18.500 6a8.500 8.500 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  lento: '<svg viewBox="2 5 26 17" aria-hidden="true"><path d="M4 16a9 8 0 0117 0z" fill="currentColor"/><circle cx="24" cy="12.500" r="3" fill="currentColor"/><path d="M7 16v3.500M17.500 16v3.500M20 15l3-1" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.500" y="2.500" width="7" height="12" rx="3.500" fill="currentColor"/><path d="M5 11.500a7 7 0 0014 0M12 18.500V22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>',
+  x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+  casa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5h16v16h-6v-6h-4v6z" fill="currentColor"/><path d="M7 8h3v3H7zM14 8h3v3h-3z" fill="#fff"/></svg>',
+  habla: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12h-9l-5 5v-5H3z" fill="currentColor"/></svg>',
+  ensayo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.500"/><ellipse cx="6" cy="18" rx="3.500" ry="3" fill="currentColor"/><ellipse cx="17" cy="16" rx="3.500" ry="3" fill="currentColor"/></svg>',
+  pinta: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3l7 7-8 6-5-5z" fill="currentColor"/><path d="M8 13c-4 0-3 5-6 7 4 1.500 9 0 9-4z" fill="currentColor"/></svg>'
+};
+const limpia = t => APOS(t).toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, '');
+const EN = s => `<span class="en" lang="en">${s.split(' ').map(t => `<button type="button" class="wd" data-w="${esc(limpia(t))}">${esc(t)}</button>`).join(' ')}</span>`;
+const busca = w => DIC[w] || DIC[w.replace(/s$/, '')] || DIC[w.replace(/'s$/, '')];
+const bot = (id, txt, cls = '') => `<button type="button" class="bt ${cls}" id="${id}">${txt}</button>`;
+const sonidos = (cls = '') => `<div class="son ${cls}"><button type="button" class="so" id="oir">${ICO.oir}<span>Oír</span></button><button type="button" class="so tor" id="lento">${ICO.lento}<span>Lento</span></button></div>`;
+const suena = txt => { const o = $('#oir'), l = $('#lento'); if (o) o.onclick = () => Voz.di(txt); if (l) l.onclick = () => Voz.di(txt, { slow: true }); };
+let avT; const globo = document.getElementById('globo');
+const aviso = (html, ms = 4200) => { globo.innerHTML = html; globo.classList.add('on'); clearTimeout(avT); avT = setTimeout(() => globo.classList.remove('on'), ms); };
+document.addEventListener('click', e => {
+  const b = e.target.closest('.wd'); if (!b) return; const w = b.dataset.w, d = busca(w);
+  Voz.di(b.textContent.replace(/[.,:;!?]+$/, ''), { slow: S.set.slow });
+  aviso(d ? `<b lang="en">${esc(b.textContent.replace(/[.,:;!?]+$/, ''))}</b> ${esc(d[1])}${d[0] ? `<small>suena: ${esc(d[0])}</small>` : ''}` : `<b>${esc(b.textContent)}</b> es un nombre`);
+});
+const ACENTO = ['#b8175b', '#1f3fa8', '#b5321c', '#0a6f56', '#5b2a86', '#2c4bb8', '#4a2f91', '#0b6b50'];
+const pinta = (html, cls = '', i = 0) => { Musica.stop(); globo.classList.remove('on'); app.className = cls; app.style.setProperty('--ac', ACENTO[i]); app.innerHTML = html; window.scrollTo(0, 0); const h = $('h1,h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } };
+const NAV = [['', 'casa', 'Vecindad'], ['hablar', 'habla', 'Hablar'], ['ensayo', 'ensayo', 'Ensayo'], ['pintar', 'pinta', 'Pintar']];
+const nav = act => `<nav class="nav" aria-label="Secciones">${NAV.map(([h, i, t]) => `<a href="#/${h}" ${h === act ? 'aria-current="page"' : ''}>${ICO[i]}<span>${t}</span></a>`).join('')}</nav>`;
+const ir = h => { if (location.hash === '#/' + h) ruta(); else location.hash = '#/' + h; };
+
+/* ---------- entrada ---------- */
+function vEntrada() {
+  pinta(`<main class="entrada"><div class="letrero" aria-hidden="true"><span>Barrio</span><span>Band</span></div>
+    <div class="trio">${animal(1)}${animal(0)}${animal(4)}</div>
+    <h1>Inglés desde cero, con una banda de animales</h1>
+    <p>Cada piso de la vecindad te enseña algo nuevo. Al terminarlo, su animal sube a la azotea a tocar contigo.</p>
+    <form id="f"><label for="nm">¿Cómo te llamas?</label><input id="nm" maxlength="20" autocomplete="off" autocapitalize="words" required>
+    <p class="nota">Tu nombre se queda guardado solo en este aparato.</p>${`<button class="bt" type="submit">Entrar a la vecindad</button>`}</form>
+    <ul class="reglas"><li>Toca cualquier palabra en inglés y te digo cómo suena y qué significa.</li><li>La tortuga repite todo más lento.</li><li>Si te equivocas no pierdes nada: esa pregunta regresa después para que la ganes.</li></ul></main>`, 'cielo');
+  $('#f').onsubmit = e => { e.preventDefault(); S.name = $('#nm').value.trim().slice(0, 20); if (!S.name) return; save(); ir(''); };
+}
+
+/* ---------- vecindad ---------- */
+let bajar = true;
+function vCasa() {
+  const now = sigue(), listos = BANDA.map((_, i) => enBanda(i)), n = listos.filter(Boolean).length;
+  const falta = Object.keys(S.box).filter(k => S.box[k][1] <= hoy()).length;
+  pinta(`<main class="casa"><section class="azotea" id="azotea"><div class="letrero"><h1><span>Barrio</span> <span>Band</span></h1></div>
+      <div class="banda">${BANDA.map((a, i) => `<button type="button" class="mus ${listos[i] ? '' : 'falta'}" data-i="${i}" aria-label="${listos[i] ? `${a.n} toca ${a.inst}` : `${a.n} todavía no llega`}">${dibujo(i)}</button>`).join('')}</div>
+      <p class="azt">${n ? (n === 8 ? 'La banda está completa.' : `Ya ${n === 1 ? 'toca 1 animal' : `tocan ${n} animales`}. Toca a cada uno para callarlo o encenderlo.`) : 'La banda todavía no llega. Termina el piso 1 y Lola sube con su tambor.'}</p>
+      ${n ? bot('toca', 'Que toque la banda', 'claro') : ''}${n === 8 ? bot('dip', 'Ver mi diploma', 'claro') : ''}</section>
+    ${PISOS.map((p, i) => { const a = BANDA[i], sh = `${i + 1}-s`; const est = id => S.done[id] ? 'done' : id === now ? 'now' : abierta(id) ? 'open' : 'lock'; const T = { done: 'Hecha', now: Object.keys(S.done).length || S.run ? 'Vas aquí' : 'Empieza aquí', open: 'Abierta', lock: 'Cerrada' };
+      return `<section class="piso p${i + 1}" id="piso${i + 1}" aria-labelledby="t${i}"><h2 id="t${i}"><b>${i + 1}</b> ${p.t}</h2><p class="pd">${p.d}</p><div class="fach"><div class="vens">${p.L.map((l, j) => { const id = `${i + 1}-${j + 1}`, e = est(id); return `<button type="button" class="ven ${e}" data-id="${id}"><span class="hoja" aria-hidden="true"></span><b>${l.t}</b><small>${T[e]}</small></button>`; }).join('')}</div>
+        <div class="lado"><div class="balcon">${dibujo(i)}</div><button type="button" class="puerta ${est(sh)}" data-id="${sh}"><b>Concierto</b><small>${S.done[sh] ? `${a.n} ya toca` : est(sh) === 'lock' ? 'Cerrado' : 'Abierto'}</small></button></div></div></section>`; }).reverse().join('')}
+    <footer class="pie"><a href="#/adultos">Para quien la acompaña</a>${guardaOk ? '' : '<p>Este navegador no deja guardar tu avance. Abre el curso en Safari o Chrome, sin modo privado.</p>'}</footer></main>
+    ${now ? `<div class="sig">${bot('sig', `${S.run && S.run.id === now ? 'Continuar' : Object.keys(S.done).length ? 'Seguir' : 'Empezar'}: ${titulo(now)}`)}</div>` : ''}${nav('')}`, 'vec');
+  if (falta) $('.nav a[href="#/ensayo"]').insertAdjacentHTML('beforeend', `<i class="punto" aria-label="${falta} por ensayar"></i>`);
+  const on = listos.slice(); const pone = () => $$('.mus').forEach((b, i) => b.classList.toggle('mudo', listos[i] && !on[i]));
+  const btn = $('#toca'), tocar = () => { if (Musica.playing) { Musica.stop(); btn.textContent = 'Que toque la banda'; $$('.mus').forEach(b => b.classList.remove('up')); } else { Musica.play(on, k => $$('.mus').forEach((b, i) => b.classList.toggle('up', on[i] && (k + i) % 2 === 0))); btn.textContent = 'Parar'; } };
+  if (btn) btn.onclick = tocar; if ($('#dip')) $('#dip').onclick = () => ir('diploma');
+  $$('.mus').forEach((b, i) => b.onclick = () => { if (!listos[i]) return aviso(`${BANDA[i].n} llega cuando termines el piso ${i + 1}.`); on[i] = !on[i]; Musica.set(i, on[i]); pone(); if (!Musica.playing) tocar(); });
+  $$('[data-id]').forEach(b => b.onclick = () => abierta(b.dataset.id) ? ir('l/' + b.dataset.id) : aviso(`Primero termina "${titulo(SEQ[SEQ.indexOf(b.dataset.id) - 1])}".`));
+  if ($('#sig')) $('#sig').onclick = () => ir('l/' + now);
+  if (bajar && now) { const e = $('#piso' + (piso(now) + 1)); e.scrollIntoView({ block: 'center' }); }
+  bajar = true;
+}
+
+/* ---------- armar lecciones ---------- */
+const otras = (w, n, id) => { const mias = lec(id).w.map(x => x[0]).filter(x => x !== w && PAL[x].w[2] !== PAL[w].w[2]); const mas = mezcla(Object.keys(PAL).filter(x => !mias.includes(x) && x !== w && piso(PAL[x].id) <= piso(id))); return [...mezcla(mias), ...mas].slice(0, n); };
+const qOir = (w, id) => ({ k: 'oir', w, op: mezcla([w, ...otras(w, 2, id)]) });
+const qVer = (w, id) => ({ k: 'ver', w, op: mezcla([w, ...otras(w, 2, id)]) });
+const qArma = (s, id) => { const t = s[0].split(' '), usa = new Set(t.map(limpia)); const ex = mezcla(lec(id).s.flatMap(x => x[0].split(' ')).map(limpia).filter(x => x && x !== 'i' && !usa.has(x) && !BANDA.some(b => b.id === x))); return { k: 'arma', s, ex: ex.slice(0, t.length > 6 ? 1 : 2) }; };
+const qQue = (s, id) => { const o = mezcla(lec(id).s.filter(x => x[0] !== s[0])).slice(0, 2); while (o.length < 2) { const x = azar(Object.values(FRA)).s; if (x[1] !== s[1] && !o.includes(x)) o.push(x); } return { k: 'que', s, op: mezcla([s[1], ...o.map(x => x[1])]) }; };
+const deletreable = w => /^[a-z]{3,8}$/.test(w);
+function armaLeccion(id) {
+  const l = lec(id), q = [{ k: 'intro', id }], n = l.w.length, m = Math.ceil(n / 4), W = l.w.map(w => w[0]); let k = 0;
+  for (let c = 0; c < m; c++) {
+    const t = Math.ceil((n - k) / (m - c)), g = W.slice(k, k + t); k += t;
+    g.forEach(w => q.push({ k: 'carta', w }));
+    const [a, b, d] = mezcla(g); q.push(qOir(a, id)); if (g.length >= 3) q.push({ k: 'pares', ws: mezcla(g) }); q.push(c % 2 ? qVer(b, id) : qOir(b, id));
+    const h = [d, a, b].find(w => w && w.length > 2); if (h) q.push({ k: 'di', s: [h, PAL[h].w[2]] });
+  }
+  q.push({ k: 'pausa', id }, { k: 'truco', id }); l.g.forEach(g => q.push({ k: 'hueco', g, op: mezcla([g[0].match(/\[(.+?)\]/)[1], ...g[1].split('|')]) }));
+  if (l.ear) q.push({ k: 'fino', e: l.ear, a: Math.random() < .5 ? 0 : 1 }, { k: 'fino', e: l.ear, a: Math.random() < .5 ? 0 : 1 });
+  if (l.beat) q.push({ k: 'ritmo', b: l.beat }); if (l.paint) q.push({ k: 'pinta', p: l.paint });
+  const s = l.s; q.push(qArma(s[0], id), { k: 'di', s: s[0] }, qQue(s[1], id), qArma(s[1], id), qQue(s[2], id), { k: 'di', s: s[2] });
+  const d = W.filter(deletreable); if (d.length) q.push({ k: 'letras', w: azar(d) });
+  if (s[3]) q.push(qArma(s[3], id)); if (s[4]) q.push(qQue(s[4], id), { k: 'di', s: s[4] }); if (l.speech) q.push({ k: 'yo' });
+  return q;
+}
+const armaShow = id => { const i = piso(id), st = PISOS[i].story; return [{ k: 'cuento', i }, ...st.q.map(p => ({ k: 'sabe', p, op: mezcla(p.slice(1)), i })), { k: 'texto', i }, { k: 'platica', i }]; };
+const arma = id => id.endsWith('-s') ? armaShow(id) : armaLeccion(id);
+function empieza(run) { S.run = { i: 0, mal: [], bien: 0, ...run }; save(); }
+
+/* ---------- el recorrido de ejercicios ---------- */
+const BIEN = ['¡Eso!', 'Muy bien.', '¡Así es!', '¡Suena bien!', 'Correcto.', '¡Vas muy bien!'];
+const clave = x => x.w ? 'w:' + x.w : x.s ? (PAL[x.s[0]] ? 'w:' : 's:') + x.s[0] : null;
+const CAJAS = [1, 2, 4, 8, 16, 30];
+const mueve = (k, ok) => { if (!k || !S.box[k]) return; const b = ok ? Math.min(S.box[k][0] + 1, 5) : 0; S.box[k] = [b, hoy(CAJAS[b])]; };
+function vRun() {
+  const R = S.run; if (!R) return ir(''); if (R.i >= R.q.length) return vFin();
+  const x = R.q[R.i], col = R.id && /^\d/.test(R.id) ? piso(R.id) : (x.i || 0);
+  pinta(`<header class="tope"><button type="button" class="cer" id="cer" aria-label="Salir. Tu avance se guarda.">${ICO.x}</button><div class="sec" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="${R.q.length}" aria-valuenow="${R.i}">${R.q.map((_, i) => `<i class="${i < R.i ? 'y' : i === R.i ? 'z' : ''}"></i>`).join('')}</div></header><main class="ej" id="ej"></main><div class="base" id="base"></div>`, 'run', col);
+  $('#cer').onclick = () => { Voz.calla(); ir(R.volver || ''); };
+  let hecho = false;
+  const avanza = () => { Voz.calla(); R.i++; save(); vRun(); };
+  const fin = (ok, o = {}) => {
+    if (hecho) return; hecho = true; const k = clave(x); if (ok) R.bien++; else { if (k && !R.mal.includes(k)) R.mal.push(k); if ((x.v || 0) < 2 && !o.libre) R.q.push({ ...x, v: (x.v || 0) + 1, ...(x.op ? { op: mezcla(x.op) } : {}) }); }
+    if (R.id === 'ensayo' && !x.v) mueve(k, ok); ok ? Musica.bien() : Musica.casi(); save();
+    $$('#ej button:not(.wd):not(.so)').forEach(b => b.disabled = true);
+    $('#base').innerHTML = `<div class="res ${ok ? 'si' : 'casi'}" role="status"><p><b>${o.t || (ok ? azar(BIEN) : 'Casi.')}</b> ${o.m || ''}</p>${bot('sg', 'Seguir')}</div>`; $('#sg').onclick = avanza; $('#sg').focus({ preventScroll: true });
+    if (o.di) setTimeout(() => Voz.di(o.di), 420);
+  };
+  const nose = (m, di) => { $('#base').innerHTML = `<button type="button" class="lk" id="ns">No sé, enséñame</button>`; $('#ns').onclick = () => fin(false, { t: 'Te la enseño.', m, di }); };
+  EJ[x.k]($('#ej'), x, { fin, avanza, nose, R, base: (t, f, cls) => { $('#base').innerHTML = bot('sg', t, cls); $('#sg').onclick = f || avanza; } });
+}
+const OP = (op, f) => `<div class="ops">${op.map((o, i) => `<button type="button" class="op" data-o="${i}">${f(o)}</button>`).join('')}</div>`;
+const elegir = (op, buena, cb) => $$('.op').forEach(b => b.onclick = () => { const v = op[+b.dataset.o], ok = v === buena; b.classList.add(ok ? 'si' : 'no'); if (!ok) { const c = $$('.op')[op.indexOf(buena)]; c && c.classList.add('si'); } cb(ok, v); });
+const dib = w => w[0].length === 1 ? `<span class="dib let">${w[0]}</span>` : `<span class="dib" aria-hidden="true">${w[3]}</span>`;
+const lin = w => `<b lang="en">${esc(w[0])}</b> es <b>${esc(w[2])}</b>.`;
+
+const EJ = {
+  intro(e, x, c) { const l = lec(x.id), i = piso(x.id); e.innerHTML = `<div class="pres">${dibujo(i)}</div><h2>${l.t}</h2><p class="gr">Al terminar vas a poder ${l.goal}.</p><p class="nota">Puedes salir cuando quieras: se guarda donde vas.</p>`; c.base('Empezar'); },
+  carta(e, x, c) { const w = PAL[x.w].w; e.innerHTML = `<div class="carta">${dib(w)}<h2 lang="en">${esc(w[0])}</h2><p class="fon">suena: <b>${esc(w[1])}</b></p><p class="gr">${esc(w[2])}</p>${sonidos()}</div><p class="nota ce">Escúchala y repítela en voz alta. Lo que va en MAYÚSCULA se dice más fuerte.</p>`; suena(w[0]); Voz.di(w[0]); c.base('Ya la dije'); },
+  oir(e, x, c) { const w = PAL[x.w].w; e.innerHTML = `<h2>¿Qué escuchaste?</h2>${sonidos('gde')}${OP(x.op, o => `${dib(PAL[o].w)}<span>${esc(PAL[o].w[2])}</span>`)}`; suena(w[0]); Voz.di(w[0]); elegir(x.op, x.w, ok => c.fin(ok, { m: lin(w), di: ok ? '' : w[0] })); c.nose(lin(w), w[0]); },
+  ver(e, x, c) { const w = PAL[x.w].w; e.innerHTML = `<h2>¿Cómo se dice?</h2><div class="carta chica">${dib(w)}<p class="gr">${esc(w[2])}</p></div>${OP(x.op, o => `<span lang="en" class="ing">${esc(o)}</span>`)}`; elegir(x.op, x.w, (ok, v) => c.fin(ok, { m: lin(w) + (ok ? '' : ` ${lin(PAL[v].w)}`), di: w[0] })); c.nose(lin(w), w[0]); },
+  pares(e, x, c) {
+    const L = mezcla(x.ws), D = mezcla(x.ws); let sel = null, faltan = L.length;
+    e.innerHTML = `<h2>Une las parejas</h2><p class="nota">Toca una en inglés y luego su significado.</p><div class="par"><div>${L.map(w => `<button type="button" class="op a" data-w="${esc(w)}" lang="en">${esc(w)}</button>`).join('')}</div><div>${D.map(w => `<button type="button" class="op b" data-w="${esc(w)}">${w.length === 1 ? '' : `<i aria-hidden="true">${PAL[w].w[3]}</i>`}${esc(PAL[w].w[2])}</button>`).join('')}</div></div>`;
+    $$('.op.a').forEach(b => b.onclick = () => { $$('.op.a').forEach(z => z.classList.remove('sel')); b.classList.add('sel'); sel = b; Voz.di(b.dataset.w); });
+    $$('.op.b').forEach(b => b.onclick = () => { if (!sel) return aviso('Primero toca una palabra en inglés.'); if (sel.dataset.w === b.dataset.w) { [sel, b].forEach(z => { z.classList.remove('sel'); z.classList.add('si'); z.disabled = true; }); sel = null; if (!--faltan) c.fin(true, { m: 'Todas las parejas quedaron.' }); else Musica.bien(); } else { b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 500); aviso(`${lin(PAL[b.dataset.w].w)}`); } });
+  },
+  pausa(e, x, c) { const n = lec(x.id).w.length, i = piso(x.id); e.innerHTML = `<div class="pres">${dibujo(i)}</div><h2>Vas a la mitad</h2><p class="gr">Ya conociste ${n} palabras. Ahora viene un truco corto y luego las frases.</p><p>Si estás cansada, descansa. ${BANDA[i].n} te guarda el lugar.</p>`; c.base('Seguir'); $('#base').insertAdjacentHTML('beforeend', bot('des', 'Descansar', 'claro')); $('#des').onclick = () => { c.R.i++; save(); ir(''); }; },
+  truco(e, x, c) {
+    const t = lec(x.id).tip; e.innerHTML = `<h2>${t.h}</h2>${t.p.map(p => `<p>${p}</p>`).join('')}${t.lugar ? LUGAR : ''}<dl class="cmp">${(t.cmp || []).map(([a, b]) => `<div><dt>${a}</dt><dd>${EN(b)}</dd></div>`).join('')}</dl>${t.board ? `<div class="tab">${t.board.map((b, i) => `<button type="button" data-b="${i}"><b lang="en">${b[0]}</b><small>${b[1]}</small></button>`).join('')}</div>` : ''}<button type="button" class="lk" id="lee">${ICO.oir} Que me lo lean</button>`;
+    $$('[data-b]').forEach(b => b.onclick = () => { const z = t.board[+b.dataset.b]; Voz.di(z[2] || z[0]); b.classList.add('oida'); }); $('#lee').onclick = () => Voz.di(t.p.join(' '), { lang: 'es-MX' }); c.base('Entendido');
+  },
+  hueco(e, x, c) { const [f, , es, por] = x.g, r = f.match(/\[(.+?)\]/)[1], comp = f.replace(/[\[\]]/g, ''), [a, b] = f.split(/\[.+?\]/); e.innerHTML = `<h2>Completa la frase</h2><p class="fr">${a ? EN(a.trim()) : ''} <span class="hue" id="hu">&nbsp;</span> ${b ? EN(b.trim()) : ''}</p><p class="gr">${es}</p>${OP(x.op, o => `<span lang="en" class="ing">${esc(o)}</span>`)}`; const pon = () => { const h = $('#hu'); h.textContent = r; h.classList.add('ok'); }; elegir(x.op, r, ok => { pon(); c.fin(ok, { m: por, di: comp }); }); c.nose(`${por} <b lang="en">${esc(comp)}</b>`, comp); const n = $('#ns'), f0 = n.onclick; n.onclick = () => { pon(); f0(); }; },
+  fino(e, x, c) { const [a, b, ea, eb, pista] = x.e, buena = x.a ? b : a, op = [a, b]; e.innerHTML = `<h2>Oído fino: ¿cuál de las dos?</h2>${sonidos('gde')}${OP(op, o => `<span lang="en" class="ing">${esc(o)}</span><small>${o === a ? ea : eb}</small>`)}<p class="nota ce">Suenan parecido. Óyela las veces que quieras.</p>`; suena(buena); Voz.di(buena); elegir(op, buena, ok => c.fin(ok, { m: pista, di: ok ? '' : `${a}. ${b}.` })); c.nose(`Era <b lang="en">${buena}</b>. ${pista}`, buena); },
+  ritmo(e, x, c) { const [p, f, es] = x.b, s = p.split('-'), w = s.join(''); e.innerHTML = `<h2>¿Dónde va el golpe fuerte?</h2><p>Si el golpe cae en su lugar, te entienden aunque tengas acento.</p>${sonidos('gde')}<div class="gol">${s.map((z, i) => `<button type="button" class="op" data-g="${i}" lang="en">${z}</button>`).join('')}</div><p class="gr ce">${es}</p>`; suena(w); Voz.di(w); $$('[data-g]').forEach(b => b.onclick = () => { const ok = +b.dataset.g === f; $$('[data-g]')[f].classList.add('si', 'fue'); if (!ok) b.classList.add('no'); c.fin(ok, { m: `Se dice <b lang="en">${s.map((z, i) => i === f ? z.toUpperCase() : z).join('-')}</b>.` }); setTimeout(() => Musica.pulso(s.length, f), 500); setTimeout(() => Voz.di(w, { slow: true }), 700 + s.length * 280); }); },
+  arma(e, x, c) {
+    const [en, es] = x.s, meta = en.split(' '), fx = mezcla([...meta, ...x.ex]), pon = [];
+    e.innerHTML = `<h2>Arma la frase</h2><p class="gr">${es}</p><div class="riel" id="ri" aria-live="polite"></div><div class="fic">${fx.map((t, i) => `<button type="button" class="ficha" data-f="${i}" lang="en">${esc(t)}</button>`).join('')}</div>`;
+    const dibuja = () => { $('#ri').innerHTML = pon.map((i, k) => `<button type="button" class="ficha" data-k="${k}" lang="en">${esc(fx[i])}</button>`).join('') || '<span class="nota">Toca las palabras en orden. Puede sobrar alguna.</span>'; $$('#ri [data-k]').forEach(b => b.onclick = () => { pon.splice(+b.dataset.k, 1); dibuja(); }); $$('.fic .ficha').forEach((b, i) => b.disabled = pon.includes(i)); const r = $('#rv'); if (r) r.disabled = !pon.length; };
+    $$('.fic .ficha').forEach((b, i) => b.onclick = () => { pon.push(i); Voz.di(fx[i].replace(/[.,!?]/g, '')); dibuja(); });
+    $('#base').innerHTML = `${bot('rv', 'Revisar')}<button type="button" class="lk" id="ns">No sé, enséñame</button>`; dibuja();
+    const n = s => limpia(s); $('#rv').onclick = () => { const ok = pon.map(i => n(fx[i])).join(' ') === meta.map(n).join(' '); $('#ri').classList.add(ok ? 'si' : 'no'); c.fin(ok, { m: `<b lang="en">${esc(en)}</b>`, di: en }); };
+    $('#ns').onclick = () => c.fin(false, { t: 'Se arma así:', m: `<b lang="en">${esc(en)}</b>`, di: en });
+  },
+  que(e, x, c) { const [en, es] = x.s; e.innerHTML = `<h2>Escucha. ¿Qué dijo?</h2>${sonidos('gde')}<p class="fr ce" id="tx"><button type="button" class="lk" id="vt">Ver las palabras</button></p>${OP(x.op, o => `<span>${o}</span>`)}`; suena(en); Voz.di(en); const v = () => $('#tx').innerHTML = EN(en); $('#vt').onclick = v; elegir(x.op, es, ok => { v(); c.fin(ok, { m: `<b lang="en">${esc(en)}</b> ${es}`, di: ok ? '' : en }); }); c.nose(`<b lang="en">${esc(en)}</b> ${es}`, en); },
+  letras(e, x, c) {
+    const w = PAL[x.w].w, m = w[0], fx = mezcla([...m]); let k = 0, fallas = 0; e.innerHTML = `<h2>Escríbela letra por letra</h2><div class="carta chica">${dib(w)}<p class="gr">${w[2]}</p></div>${sonidos()}<p class="casillas" id="cs" aria-live="polite"></p><div class="fic">${fx.map((t, i) => `<button type="button" class="ficha let" data-f="${i}" lang="en">${t}</button>`).join('')}</div>`;
+    const d = () => $('#cs').innerHTML = [...m].map((l, i) => `<span>${i < k ? l : ''}</span>`).join(''); d(); suena(m); Voz.di(m);
+    $$('[data-f]').forEach(b => b.onclick = () => { if (b.textContent === m[k]) { b.disabled = true; k++; d(); if (k === m.length) c.fin(fallas < 3, { t: fallas < 3 ? '' : 'Quedó.', m: `${lin(w)}`, di: m }); } else { fallas++; b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 400); if (fallas === 2) aviso(`Sigue la letra <b>${m[k]}</b>.`); } }); c.nose(lin(w), m);
+  },
+  pinta(e, x, c) {
+    const [i, pasos] = x.p, a = BANDA[i]; let k = 0, col = null; const cs = a.parts.map(() => '#ffffff');
+    e.innerHTML = `<h2>Escucha y pinta a ${a.n}</h2>${sonidos('gde')}<p class="fr ce" id="tx"><button type="button" class="lk" id="vt">Ver las palabras</button></p><div class="lienzo">${animal(i, cs)}</div>${PALETA()}`;
+    const orden = () => `Paint the ${pasos[k][0]} ${pasos[k][1]}.`, pide = () => { if (k >= pasos.length || !$('.lienzo') || !e.isConnected) return; suena(orden()); Voz.di(orden()); $('#tx').innerHTML = '<button type="button" class="lk" id="vt">Ver las palabras</button>'; $('#vt').onclick = () => $('#tx').innerHTML = `<b lang="en">${orden()}</b>`; }; pide();
+    $$('[data-c]').forEach(b => b.onclick = () => { col = b.dataset.c; $$('[data-c]').forEach(z => z.setAttribute('aria-pressed', z === b)); Voz.di(col); });
+    $('.lienzo svg').onclick = ev => { const g = ev.target.closest('[data-part]'); if (!g) return; if (!col) return aviso('Primero escoge un color.'); const pt = a.parts[+g.dataset.part]; if (pt[0] === pasos[k][0] && col === pasos[k][1]) { $('.lienzo svg').style.setProperty('--p' + g.dataset.part, COL[col]); k++; if (k === pasos.length) c.fin(true, { t: '¡Qué bien pintas de oído!' }); else { Musica.bien(); setTimeout(pide, 700); } } else aviso(pt[0] !== pasos[k][0] ? `Eso es <b lang="en">${pt[0]}</b> (${pt[1]}). Escucha otra vez.` : `Ese color es <b lang="en">${col}</b>. Escucha otra vez.`); };
+    $('#base').innerHTML = `<button type="button" class="lk" id="ns">Enséñame qué pinto</button>`; $('#ns').onclick = () => { const pt = a.parts.find(p => p[0] === pasos[k][0]); aviso(`Pinta ${pt[1]} de ${PAL[pasos[k][1]].w[2]}.`, 6000); };
+  },
+  di(e, x, c) { decir(e, x.s, { ok: (r, t) => c.fin(true, { t: r === 1 ? '¡Se te entiende perfecto!' : t, m: '' }), pasa: () => c.fin(false, { t: 'Buen intento.', m: 'Luego la practicas otra vez.', libre: true }), callada: () => { const R = c.R; R.q = R.q.filter((z, i) => i <= R.i || z.k !== 'di'); c.avanza(); aviso('Quité los ejercicios de hablar de esta vuelta. Mañana hablamos.'); } }); },
+  cuento(e, x, c) {
+    const st = PISOS[x.i].story; let k = -1, para = false; e.innerHTML = `<div class="pres">${dibujo(x.i)}</div><h2>${st.t}</h2><p class="gr">Escucha la historia sin leerla. No tienes que entender todo: atrapa las palabras que conozcas.</p><p class="cuad" id="cu" aria-hidden="true">${st.lines.map(() => '<i></i>').join('')}</p><div class="son gde"><button type="button" class="so" id="todo">${ICO.oir}<span>Oír la historia</span></button><button type="button" class="so tor" id="todol">${ICO.lento}<span>Lento</span></button></div>`;
+    const lee = async slow => { para = false; const yo = ++lee.n; for (k = 0; k < st.lines.length; k++) { if (para || yo !== lee.n || !$('#cu')) return; $$('#cu i').forEach((z, i) => z.className = i <= k ? 'y' : ''); await Voz.di(st.lines[k][0], { slow }); await new Promise(r => setTimeout(r, 350)); } }; lee.n = 0;
+    $('#todo').onclick = () => lee(false); $('#todol').onclick = () => lee(true); c.base('Ya la oí', () => { para = true; lee.n++; c.avanza(); });
+  },
+  sabe(e, x, c) { const st = PISOS[x.i].story; e.innerHTML = `<h2>${x.p[0]}</h2><p class="ce"><button type="button" class="lk" id="ot">${ICO.oir} Oír la historia otra vez</button></p>${OP(x.op, o => `<span>${o}</span>`)}`; $('#ot').onclick = () => Voz.di(st.lines.map(l => l[0]).join(' ')); elegir(x.op, x.p[1], ok => c.fin(ok, { m: ok ? '' : `Es: ${x.p[1]}.`, libre: true })); c.nose(`Es: ${x.p[1]}.`); },
+  texto(e, x, c) { const st = PISOS[x.i].story; e.innerHTML = `<h2>Ahora sí, léela</h2><p>Toca la bocina de cada línea y repítela.</p><ol class="lineas">${st.lines.map((l, i) => `<li><button type="button" class="so mini" data-l="${i}" aria-label="Oír línea ${i + 1}">${ICO.oir}</button><div>${EN(l[0])}<small>${l[1]}</small></div></li>`).join('')}</ol>`; $$('[data-l]').forEach(b => b.onclick = () => Voz.di(st.lines[+b.dataset.l][0])); c.base('Platicar con ' + BANDA[x.i].n); if (c.R.q.length === c.R.i + 1) c.base('Terminar'); },
+  platica(e, x, c) {
+    const ch = PISOS[x.i].chat, a = BANDA[x.i]; let k = 0; e.innerHTML = `<div class="pres chico">${dibujo(x.i)}</div><h2>Platica con ${a.n}</h2><div class="chat" id="ch" aria-live="polite"></div><div id="rs"></div>`;
+    const turno = () => {
+      const [en, es, rs, o] = ch[k], di = sl => Voz.di(o ? o.say : en, { slow: sl, rate: o && !sl ? o.rate : 0, pitch: [1.15, .85, 1, 1.25, .95, .8, 1.1, 1.2][x.i] });
+      $('#ch').insertAdjacentHTML('beforeend', `<div class="bur"><button type="button" class="so mini" aria-label="Oír">${ICO.oir}</button><div>${EN(en)}<button type="button" class="lk ve">Ver en español</button></div></div>`); const b = $$('.bur').pop(); $('.so', b).onclick = () => di(); $('.ve', b).onclick = ev => ev.target.outerHTML = `<small>${es}</small>`; di();
+      const op = mezcla(rs); $('#rs').innerHTML = `<p class="nota">¿Qué le contestas?</p>${OP(op, r => `<span lang="en" class="ing">${esc(conNombre(r[0]))}</span>`)}`; b.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      $$('#rs .op').forEach((bt, i) => bt.onclick = () => { const r = op[i]; if (r[2]) { bt.classList.add('no'); bt.disabled = true; Musica.casi(); return aviso(`<b>${esc(r[1])}</b> ${r[2]}`, 6500); } di2(r); });
+      const di2 = r => { Musica.bien(); $('#rs').innerHTML = '<div id="dd"></div>'; decir($('#dd'), [conNombre(r[0]), conNombre(r[1])], { corto: true, ok: pasa, pasa, callada: () => pasa() }); function pasa() { Voz.calla(); $('#ch').insertAdjacentHTML('beforeend', `<div class="bur mia"><div>${EN(conNombre(r[0]))}</div></div>`); k++; if (k < ch.length) setTimeout(turno, 350); else { $('#rs').innerHTML = ''; c.fin(true, { t: `¡Platicaste con ${a.n} en inglés!`, m: '' }); } } };
+    }; turno();
+  },
+  yo(e, x, c) { presenta(e, () => c.avanza()); }
+};
+const COL = { red: '#e5262f', blue: '#2c4bb8', yellow: '#ffd21f', green: '#18a84f', orange: '#f5842d', purple: '#7a3fb0', black: '#2b2740', white: '#ffffff', brown: '#8a5a34', pink: '#ff8fc0' };
+const PALETA = () => `<div class="paleta" role="group" aria-label="Colores">${Object.entries(COL).map(([n, h]) => `<button type="button" data-c="${n}" aria-pressed="false" lang="en"><i style="background:${h}"></i>${n}</button>`).join('')}</div>`;
+const LUGAR = `<svg class="lugar" viewBox="0 0 330 120" role="img" aria-label="Pelota adentro de una caja: in. Encima: on. Debajo de una mesa: under." font-family="Andika, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#1b1646"><g stroke="#1b1646" stroke-width="4" stroke-linejoin="round"><circle cx="55" cy="52" r="15" fill="#e5262f"/><path d="M22 56v32h66V56z" fill="#7cc6e8"/><path d="M132 52h66v36h-66z" fill="#7cc6e8"/><circle cx="165" cy="35" r="15" fill="#e5262f"/><path d="M240 34h70v9h-70zM246 43v45M304 43v45" fill="#7cc6e8"/><circle cx="275" cy="71" r="15" fill="#e5262f"/></g><text x="55" y="112">in</text><text x="165" y="112">on</text><text x="275" y="112">under</text></svg>`;
+
+/* ---------- hablar ---------- */
+function decir(e, [en, es], { ok, pasa, callada, libres, corto }) {
+  let n = 0; e.innerHTML = `<h2>${corto ? 'Ahora dilo tú' : 'Te toca hablar'}</h2><p class="fr ce" id="obj">${EN(en)}</p><p class="gr ce">${esc(es)}</p>${sonidos()}<div class="mic"><button type="button" id="mic" class="micro">${ICO.mic}</button><p id="ms" role="status">${SR ? 'Toca el micrófono y habla' : 'Grábate y compara'}</p></div><p class="ce opc"><button type="button" class="lk" id="cal">${corto ? 'Seguir sin hablar' : 'Ahora no puedo hablar'}</button></p>`;
+  suena(en); if (!corto) Voz.di(en); const base = $('#base'); if (base && !corto) base.innerHTML = ''; $('#cal').onclick = callada;
+  const ms = t => { const m = $('#ms'); if (m) m.innerHTML = t; };
+  const seguir = () => { if (!$('#ya')) $('.opc').insertAdjacentHTML('afterbegin', `<button type="button" class="bt claro" id="ya">Seguir así</button>`); $('#ya').onclick = pasa; };
+  if (!SR) return graba(en, { ms, ok, seguir });
+  const oye = async () => {
+    if (!S.voz) { S.voz = true; save(); ms('Tu voz pasa por el servicio de dictado del teléfono para volverse texto. El curso no la guarda. Dale permiso y vuelve a tocar.'); const m = $('#mic'); m.onclick = oye; return; }
+    const m = $('#mic'); if (m.classList.contains('on')) return; m.classList.add('on'); ms('Te escucho…');
+    try {
+      const r = await escucha(en, { parcial: t => ms(esc(t)), libres }); if (!m.isConnected) return; m.classList.remove('on'); n++;
+      const b = r.vistas.filter(v => v.ok).length; $('#obj').innerHTML = `<span class="en" lang="en">${r.vistas.map(v => `<button type="button" class="wd ${v.ok ? 'vi' : 'va'}" data-w="${esc(limpia(v.x))}">${esc(v.x)}</button>`).join(' ')}</span>`;
+      if (r.r >= (r.vistas.length < 3 ? 1 : .65)) { ms(`Escuché: “${esc(r.txt)}”`); return ok(r.r, `Te entendí ${b} de ${r.vistas.length} palabras.`); }
+      Musica.casi(); ms(`Escuché: “${esc(r.txt)}”. ${r.vistas.length > 1 ? 'Toca las palabras marcadas, óyelas y prueba otra vez.' : 'Óyela en lento y prueba otra vez.'}`); if (n >= 2) seguir();
+    } catch (er) {
+      if (!m.isConnected) return; m.classList.remove('on'); n++;
+      ms({ 'not-allowed': 'El micrófono está bloqueado. En los ajustes del navegador, permite el micrófono para esta página.', 'service-not-allowed': 'El dictado está apagado. En iPhone: Ajustes, General, Teclado, Activar dictado.', network: 'Para entender tu voz se necesita internet.', 'audio-capture': 'No encontré el micrófono.' }[er] || 'No te oí. Acércate un poco y prueba otra vez.');
+      if (['service-not-allowed', 'network', 'not-allowed', 'audio-capture'].includes(er) || n >= 2) seguir();
+    }
+  };
+  $('#mic').onclick = oye;
+}
+function graba(en, { ms, ok, seguir }) {
+  const m = $('#mic'); if (!navigator.mediaDevices || !window.MediaRecorder) { ms('Dila en voz alta tres veces.'); m.hidden = true; return seguir(); }
+  let rec; m.onclick = async () => {
+    if (rec && rec.state === 'recording') return rec.stop();
+    try {
+      Voz.calla(); const st = await navigator.mediaDevices.getUserMedia({ audio: true }), tr = []; rec = new MediaRecorder(st); rec.ondataavailable = z => tr.push(z.data);
+      rec.onstop = () => { st.getTracks().forEach(t => t.stop()); m.classList.remove('on'); const u = URL.createObjectURL(new Blob(tr, { type: rec.mimeType })); ms(`Compara: primero tú, luego la voz del curso.<br><button type="button" class="bt claro" id="co">Oír las dos</button> <button type="button" class="bt" id="pa">Se parecen</button>`); $('#co').onclick = () => { const a = new Audio(u); a.onended = () => Voz.di(en); a.play(); }; $('#pa').onclick = () => ok(.8, 'Muy bien.'); };
+      rec.start(); m.classList.add('on'); ms('Grabando. Toca otra vez para parar.'); setTimeout(() => rec.state === 'recording' && rec.stop(), 9000);
+    } catch (er) { ms('El micrófono está bloqueado. Dila en voz alta tres veces.'); seguir(); }
+  };
+}
+const HOB = [['drawing', 'dibujar'], ['dancing', 'bailar'], ['singing', 'cantar'], ['playing video games', 'jugar videojuegos'], ['listening to music', 'escuchar música'], ['reading', 'leer'], ['riding my bike', 'andar en bici']];
+const SUE = [['to travel', 'viajar'], ['to be an artist', 'ser artista'], ['to be a singer', 'ser cantante'], ['to be a doctor', 'ser doctora'], ['to help animals', 'ayudar a los animales'], ['to make video games', 'hacer videojuegos'], ['to be a scientist', 'ser científica'], ['to be a teacher', 'ser maestra']];
+const ANI = ['cat', 'dog', 'rabbit', 'horse', 'bird', 'fish', 'elephant'], EDAD = ['ten', 'eleven', 'twelve', 'thirteen', 'fourteen'];
+const PRES = m => [[`Hello! My name is ${nombre()}.`, `¡Hola! Me llamo ${nombre()}.`], [`I am ${m.ed} years old.`, `Tengo ${{ ten: 'diez', eleven: 'once', twelve: 'doce', thirteen: 'trece', fourteen: 'catorce' }[m.ed]} años.`], [`I am from ${m.ci}.`, `Soy de ${m.ci}.`], [`My hobby is ${m.ho}.`, `Mi pasatiempo es ${HOB.find(h => h[0] === m.ho)[1]}.`], [`My favorite animal is the ${m.an}, and my favorite color is ${m.co}.`, `Mi animal favorito es: ${PAL[m.an].w[2]}. Mi color favorito es: ${PAL[m.co].w[2]}.`], [`My dream is ${m.su}.`, `Mi sueño es ${SUE.find(h => h[0] === m.su)[1]}.`], ['Thank you for listening!', '¡Gracias por escucharme!']];
+function presenta(e, salir) {
+  const m = { ed: 'twelve', ci: 'Mexico', ho: 'drawing', an: 'cat', co: 'purple', su: 'to travel', ...S.me };
+  const sel = (id, l, op) => `<label for="${id}">${l}</label><select id="${id}">${op.map(([v, t]) => `<option value="${v}" ${m[id] === v ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
+  e.innerHTML = `<h2>Tu presentación</h2><p>Escoge tus datos y yo la escribo en inglés para que la digas tú.</p><form id="fp" class="form">${sel('ed', 'Mi edad', EDAD.map((x, i) => [x, `${i + 10} años`]))}<label for="ci">Soy de</label><input id="ci" maxlength="30" value="${esc(m.ci)}">${sel('ho', 'Mi pasatiempo es', HOB)}${sel('an', 'Mi animal favorito es', ANI.map(x => [x, PAL[x].w[2]]))}${sel('co', 'Mi color favorito es', Object.keys(COL).map(x => [x, PAL[x].w[2]]))}${sel('su', 'Mi sueño es', SUE)}</form>`;
+  $('#base').innerHTML = bot('sg', 'Escribir mi presentación'); $('#sg').onclick = () => {
+    ['ed', 'ci', 'ho', 'an', 'co', 'su'].forEach(k => m[k] = $('#' + k).value.trim() || 'Mexico'); S.me = m; save(); const P = PRES(m); let k = 0;
+    const todo = () => { e.innerHTML = `<h2>Dila completa</h2><p>Párate derecha, respira y léela en voz alta. Enséñasela a alguien de tu casa.</p><ol class="lineas">${P.map((l, i) => `<li><button type="button" class="so mini" data-l="${i}" aria-label="Oír línea ${i + 1}">${ICO.oir}</button><div>${EN(l[0])}<small>${esc(l[1])}</small></div></li>`).join('')}</ol>`; $$('[data-l]').forEach(b => b.onclick = () => Voz.di(P[+b.dataset.l][0])); $('#base').innerHTML = bot('sg', 'Ya la dije'); $('#sg').onclick = salir; window.scrollTo(0, 0); };
+    const una = () => { if (k >= P.length) return todo(); const s = () => { Voz.calla(); k++; una(); }; decir(e, P[k], { libres: [m.ci], callada: () => { Voz.calla(); todo(); }, pasa: s, ok: (r, t) => { Musica.bien(); $('#base').innerHTML = `<div class="res si" role="status"><p><b>${r === 1 ? '¡Se te entiende perfecto!' : t}</b> Línea ${k + 1} de ${P.length}.</p>${bot('sg', 'Seguir')}</div>`; $('#sg').onclick = s; } }); $('h2', e).textContent = `Línea ${k + 1} de ${P.length}`; $('#cal').textContent = 'Ver la presentación completa'; window.scrollTo(0, 0); }; una();
+  };
+}
+
+/* ---------- final de vuelta ---------- */
+function vFin() {
+  const R = S.run, id = R.id, esL = /^\d/.test(id), show = id.endsWith('-s'), i = esL ? piso(id) : 0, prim = esL && !S.done[id];
+  if (esL) { S.done[id] = (S.done[id] || 0) + 1; if (!show) { lec(id).w.forEach(w => { const k = 'w:' + w[0]; if (!S.box[k]) S.box[k] = [0, hoy(1)]; }); lec(id).s.forEach(s => { const k = 's:' + s[0]; if (!S.box[k]) S.box[k] = [0, hoy(1)]; }); R.mal.forEach(k => mueve(k, false)); } }
+  if (!S.days.includes(hoy())) S.days.push(hoy()); const mal = R.mal.map(k => k.slice(2)), sg = sigue(), volver = R.volver || ''; S.run = null; save();
+  const dias = S.days.length, a = BANDA[i];
+  pinta(`<main class="fin"><div class="pres ${show ? 'fiesta' : ''}">${dibujo(i)}</div><h2>${show ? (prim ? `${a.n} sube a la azotea` : `Otro concierto con ${a.n}`) : esL ? `Ya puedes ${lec(id).goal}` : 'Terminaste el ensayo'}</h2>
+    ${show && prim ? `<p class="gr">Desde hoy la banda suena con ${a.inst}.</p>` : ''}<p>Llevas ${dias} ${dias === 1 ? 'día' : 'días'} de ensayo.</p>
+    ${mal.length ? `<h3>Estas te costaron. Tócalas:</h3><ul class="costo">${mal.map(k => { const d = PAL[k] ? PAL[k].w[2] : FRA[k] ? FRA[k].s[1] : ''; return `<li>${EN(k)}<small>${d}</small></li>`; }).join('')}</ul><p class="nota">Van a salir en tu próximo ensayo.</p>` : ''}</main>
+    <div class="base">${show && prim ? bot('az', 'Oír a la banda') : esL && sg && !show ? bot('nx', `Seguir: ${titulo(sg)}`) : ''}${bot('vo', esL ? 'Volver a la vecindad' : 'Listo', esL ? 'claro' : '')}</div>`, 'run', i);
+  Musica.fin(); if ($('#nx')) $('#nx').onclick = () => ir('l/' + sg); $('#vo').onclick = () => ir(volver);
+  if ($('#az')) $('#az').onclick = () => { bajar = false; ir(''); setTimeout(() => { const b = $('#toca'); b && b.click(); }, 350); };
+}
+
+/* ---------- otras secciones ---------- */
+const corre = (id, q, volver) => { empieza({ id, q, volver }); ir('r'); };
+function vHablar() {
+  const L = Object.values(FRA).filter(f => S.done[f.id]).map(f => f.s);
+  pinta(`<main class="sec2"><h1>Hablar y entender</h1><p>Aquí no hay calificación. Habla fuerte: el teléfono te dice qué palabras entendió.</p>
+    <div class="fila"><button type="button" class="tarj" id="h1"><b>Mi presentación</b><span>Di quién eres, en siete frases tuyas.</span></button><button type="button" class="tarj" id="h2"><b>Frases que te salvan</b><span>Para cuando no entiendas o te hablen muy rápido.</span></button><button type="button" class="tarj" id="h3" ${L.length ? '' : 'disabled'}><b>Repite con la banda</b><span>${L.length ? 'Ocho frases de lo que ya viste.' : 'Se abre al terminar tu primera lección.'}</span></button></div>
+    <h2>Historias y pláticas</h2><ul class="lista">${PISOS.map((p, i) => `<li class="p${i + 1}"><div class="cara">${dibujo(i)}</div>${enBanda(i) || S.set.all ? `<div><button type="button" class="lk" data-h="${i}">Historia: ${p.story.t}</button><button type="button" class="lk" data-p="${i}">Platicar con ${BANDA[i].n}</button></div>` : `<div><b>${BANDA[i].n}</b><span>Se abre con el concierto del piso ${i + 1}.</span></div>`}</li>`).join('')}</ul></main>${nav('hablar')}`, 'sec');
+  $('#h1').onclick = () => corre('yo', [{ k: 'yo' }], 'hablar'); $('#h2').onclick = () => corre('salva', PISOS[4].L[2].s.map(s => ({ k: 'di', s })), 'hablar'); $('#h3').onclick = () => corre('repite', mezcla(L).slice(0, 8).map(s => ({ k: 'di', s })), 'hablar');
+  $$('[data-h]').forEach(b => b.onclick = () => corre('cuento', armaShow(`${+b.dataset.h + 1}-s`).slice(0, -1), 'hablar')); $$('[data-p]').forEach(b => b.onclick = () => corre('platica', [{ k: 'platica', i: +b.dataset.p }], 'hablar'));
+}
+function vEnsayo() {
+  const K = Object.keys(S.box).filter(k => PAL[k.slice(2)] || FRA[k.slice(2)]), due = K.filter(k => S.box[k][1] <= hoy()), fuertes = K.filter(k => S.box[k][0] >= 3).length;
+  pinta(`<main class="sec2"><h1>Ensayo</h1>${K.length ? `<p class="gr">${due.length ? `Hoy toca repasar ${due.length} ${due.length === 1 ? 'cosa' : 'cosas'}.` : 'Hoy no hay pendientes. Si quieres, ensaya las que más te cuestan.'}</p><p>Lo que contestas bien regresa en más días. Lo que te cuesta regresa mañana. Así se queda en la memoria.</p><p>De ${K.length} palabras y frases que has visto, ya dominas ${fuertes}.</p>${bot('en', 'Empezar ensayo')}` : '<p class="gr">Todavía no hay nada que ensayar.</p><p>Termina tu primera lección y mañana aparecen aquí sus palabras.</p>' + bot('en', 'Ir a la vecindad')}</main>${nav('ensayo')}`, 'sec');
+  $('#en').onclick = () => { if (!K.length) return ir(''); const pick = [...mezcla(due), ...K.filter(k => !due.includes(k)).sort((a, b) => S.box[a][0] - S.box[b][0])].slice(0, Math.max(8, Math.min(12, due.length)));
+    corre('ensayo', pick.map(k => { const t = k.slice(2), b = S.box[k][0]; if (k[0] === 'w') { const id = PAL[t].id; return b >= 3 && t.length > 2 ? { k: 'di', s: [t, PAL[t].w[2]] } : b === 2 && deletreable(t) ? { k: 'letras', w: t } : b === 1 ? qVer(t, id) : qOir(t, id); } const { s, id } = FRA[t]; return b >= 3 ? { k: 'di', s } : b >= 1 ? qArma(s, id) : qQue(s, id); }), 'ensayo'); };
+}
+let pinI = 0;
+function vPintar() {
+  const a = BANDA[pinI]; let col = 'red'; const cs = colores(pinI).slice();
+  pinta(`<main class="sec2 paint"><h1>Pinta a la banda</h1><p>Escoge un color y toca una parte. Así van a salir en la azotea.</p><div class="quien" role="group" aria-label="Animal">${BANDA.map((b, i) => `<button type="button" data-q="${i}" aria-pressed="${i === pinI}" aria-label="${b.n}">${dibujo(i)}</button>`).join('')}</div><div class="lienzo">${animal(pinI, cs)}</div>${PALETA()}<p class="fr ce" id="dice" lang="en" role="status">This is ${a.n}.</p><div class="dos">${bot('reto', 'Reto de oído', 'claro')}${bot('orig', 'Colores originales', 'claro')}</div></main>${nav('pintar')}`, 'sec');
+  const marca = () => $$('[data-c]').forEach(z => z.setAttribute('aria-pressed', z.dataset.c === col)); marca();
+  $$('[data-q]').forEach(b => b.onclick = () => { pinI = +b.dataset.q; vPintar(); }); $$('[data-c]').forEach(b => b.onclick = () => { col = b.dataset.c; marca(); Voz.di(col); });
+  $('.lienzo svg').onclick = ev => { const g = ev.target.closest('[data-part]'); if (!g) return; const p = +g.dataset.part; cs[p] = COL[col]; $('.lienzo svg').style.setProperty('--p' + p, COL[col]); S.paint[a.id] = cs; save(); const t = `${col} ${a.parts[p][0]}`; $('#dice').innerHTML = `${t[0].toUpperCase() + t.slice(1)}! <small lang="es">(${a.parts[p][1]}, ${PAL[col].w[2]})</small>`; Voz.di(t); };
+  $('#orig').onclick = () => { delete S.paint[a.id]; save(); vPintar(); };
+  $('#reto').onclick = () => corre('pinta', [{ k: 'pinta', p: [pinI, mezcla(a.parts).slice(0, 3).map((p, i, z) => [p[0], mezcla(Object.keys(COL).filter(c => c !== 'white'))[i]])] }], 'pintar');
+}
+function vAdultos() {
+  const n = SEQ.filter(id => S.done[id]).length, dif = Object.entries(S.box).filter(([k, v]) => k[0] === 'w' && v[0] === 0).slice(-10).map(([k]) => k.slice(2));
+  pinta(`<main class="sec2 adul"><p><a href="#/">Volver a la vecindad</a></p><h1>Para quien la acompaña</h1>
+    <h2>Cómo ayudarle</h2><ul><li>Diez o quince minutos al día sirven más que dos horas el domingo.</li><li>Deja que repita en voz alta aunque se equivoque. Primero que se anime, luego que lo diga bonito.</li><li>Si se frustra, paren. La lección se guarda donde iba.</li><li>Pídele que te enseñe a ti lo que aprendió. Explicarlo es lo que más lo fija.</li><li>No hace falta que sepas inglés: todo está explicado en español.</li></ul>
+    <h2>Cómo va</h2><p>${esc(nombre())} ha terminado ${n} de ${SEQ.length} lecciones y conciertos, en ${S.days.length} ${S.days.length === 1 ? 'día' : 'días'} de ensayo.</p>${dif.length ? `<p>Palabras para practicar juntos: ${dif.map(d => `<b lang="en">${esc(d)}</b>`).join(', ')}.</p>` : ''}
+    <h2>Ajustes</h2><label class="chk"><input type="checkbox" id="sl" ${S.set.slow ? 'checked' : ''}> Hablar siempre más despacio</label><label class="chk"><input type="checkbox" id="al" ${S.set.all ? 'checked' : ''}> Abrir todas las lecciones</label>
+    <label for="nn">Su nombre</label><input id="nn" maxlength="20" value="${esc(S.name)}">
+    <h2>Que no se pierda su avance</h2><p>El avance vive en este navegador. Agrega el curso a la pantalla de inicio (Compartir, Agregar a inicio), porque Safari puede borrar los datos de páginas que no se abren en una semana. También puedes guardar este código y pegarlo en otro teléfono.</p>
+    <textarea id="cod" rows="3" aria-label="Código de avance" spellcheck="false"></textarea><div class="dos">${bot('sac', 'Sacar código', 'claro')}${bot('met', 'Usar este código', 'claro')}</div>
+    <h2>Privacidad</h2><p>El curso no tiene cuentas ni anuncios y no guarda nada en internet. Cuando usa el micrófono, el dictado del teléfono (de Apple o Google) convierte la voz en texto.</p>
+    <h2>Empezar de cero</h2><p>Borra el avance, los dibujos y el nombre de este aparato.</p>${bot('bor', 'Borrar todo', 'claro')}</main>`, 'sec');
+  $('#sl').onchange = e => { S.set.slow = e.target.checked; save(); }; $('#al').onchange = e => { S.set.all = e.target.checked; save(); }; $('#nn').onchange = e => { S.name = e.target.value.trim().slice(0, 20) || S.name; save(); };
+  $('#sac').onclick = () => { const t = $('#cod'); t.value = btoa(unescape(encodeURIComponent(JSON.stringify({ ...S, run: null })))); t.select(); try { navigator.clipboard.writeText(t.value).then(() => aviso('Código copiado.'), () => { }); } catch (e) { } };
+  $('#met').onclick = () => { try { const g = JSON.parse(decodeURIComponent(escape(atob($('#cod').value.trim())))); if (g.v !== 1 || typeof g.done !== 'object') throw 0; const b = NUEVO(); Object.keys(b).forEach(k => { if (g[k] != null && typeof g[k] === typeof b[k] || k === 'run') b[k] = k === 'run' ? null : g[k]; }); Object.keys(b.paint).forEach(k => { if (!Array.isArray(b.paint[k]) || b.paint[k].length !== 5 || !b.paint[k].every(c => /^#[0-9a-f]{6}$/i.test(c))) delete b.paint[k]; }); S = b; save(); aviso('Listo, ya quedó su avance.'); vAdultos(); } catch (e) { aviso('Ese código no funciona. Cópialo completo, sin espacios.'); } };
+  $('#bor').onclick = e => { if (e.target.dataset.s) { S = NUEVO(); save(); ir(''); } else { e.target.dataset.s = 1; e.target.textContent = 'Toca otra vez para borrar'; } };
+}
+async function vDiploma() {
+  pinta(`<main class="sec2"><p><a href="#/">Volver a la vecindad</a></p><h1>Tu diploma</h1><p>Mantén el dedo sobre la imagen para guardarla.</p><img id="di" alt="Diploma de ${esc(nombre())}: terminó los ocho pisos de Barrio Band." class="dip"></main>`, 'sec');
+  try { await Promise.all([document.fonts.load('700 40px Andika'), document.fonts.load('60px Bungee')]); } catch (e) { }
+  const c = document.createElement('canvas'); c.width = 1400; c.height = 900; const g = c.getContext('2d'); g.fillStyle = '#3b2a8c'; g.fillRect(0, 0, 1400, 900); g.fillStyle = '#fff'; g.fillRect(40, 40, 1320, 600); g.fillStyle = '#0e7c69'; g.fillRect(0, 858, 1400, 42); g.textAlign = 'center';
+  g.font = '86px Bungee, sans-serif'; g.fillStyle = '#e0246e'; g.fillText('BARRIO BAND', 704, 164); g.fillStyle = '#1b1646'; g.fillText('BARRIO BAND', 700, 158); g.font = '34px Andika, sans-serif'; g.fillText('This diploma is for', 700, 240); g.font = '700 84px Andika, sans-serif'; g.fillStyle = '#e0246e'; g.fillText(nombre(), 700, 345, 1200); g.fillStyle = '#1b1646'; g.font = '34px Andika, sans-serif'; g.fillText('Terminó los ocho pisos y ya puede saludar, preguntar,', 700, 430); g.fillText('contar su día y presentarse en inglés.', 700, 480); g.font = '700 34px Andika, sans-serif'; g.fillText('The best in the neighborhood!', 700, 560); g.font = '26px Andika, sans-serif'; g.fillText(new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }), 700, 610);
+  await Promise.all(BANDA.map((_, i) => new Promise(ok => { const im = new Image(); im.onload = () => { g.drawImage(im, 30 + i * 168, 690, 166, 173); ok(); }; im.onerror = ok; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(dibujo(i).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="332" height="346" ')); }))); const d = $('#di'); if (d) d.src = c.toDataURL('image/png');
+}
+
+/* ---------- rutas ---------- */
+function ruta() {
+  Voz.calla(); if (oreja) try { oreja.abort(); } catch (e) { } const [a, b] = location.hash.replace(/^#\/?/, '').split('/');
+  if (!S.name) return vEntrada();
+  if (a === 'l' && SEQ.includes(b)) { if (!abierta(b)) return ir(''); if (!S.run || S.run.id !== b) empieza({ id: b, q: arma(b) }); return vRun(); }
+  if (a === 'r') return S.run ? vRun() : ir('');
+  ({ hablar: vHablar, ensayo: vEnsayo, pintar: vPintar, adultos: vAdultos, diploma: vDiploma }[a] || vCasa)();
+}
+window.addEventListener('hashchange', ruta); document.addEventListener('visibilitychange', () => { if (document.hidden) { Musica.stop(); Voz.calla(); const b = document.getElementById('toca'); if (b) b.textContent = 'Que toque la banda'; } });
+ruta();
+</script>
+</body>
+</html>
